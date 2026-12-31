@@ -112,7 +112,7 @@ dialog::backdrop{background:#10293a60}dialog h2{font-size:18px}dialog p{margin:.
  .workspace{top:var(--head)}
  section{padding:15px 0}section>.row:first-child{margin-bottom:8px}
  #pick{padding:10px;flex-direction:row;gap:7px}#pick svg{height:19px;width:19px;margin:0}
- #pick small{font-size:0}#pick small:after{content:"或拖入文件";font-size:12px}
+
  .file,#details{margin-top:7px}.presets{margin:7px 0}
  .fields{margin-top:9px}
 }
@@ -127,7 +127,7 @@ dialog::backdrop{background:#10293a60}dialog h2{font-size:18px}dialog p{margin:.
 .modes [aria-pressed=true]{background:white;color:var(--accent);font-weight:650;box-shadow:0 1px 3px #142a371c}
 .modes svg{width:17px;height:17px}
 #pick small{font-size:12px}
-#pick small:after{content:none}
+
 #pick{flex-direction:row;flex-wrap:wrap;gap:7px}
 #pick svg{margin:0;width:19px;height:19px}
 #channelList{display:grid;gap:4px;margin-top:10px}
@@ -197,6 +197,68 @@ body.multi #pitchInfo{min-height:18px}
  #rgbLegend .note{font-size:11px}
 }
 @media(max-width:395px){#pick small{font-size:11px}}
+.language{display:inline-flex;align-items:center;flex:none;border:1px solid #cbdade;background:#f4f7f8;border-radius:8px;padding:2px;gap:2px}
+.language button{border:0;background:transparent;min-height:30px;border-radius:5px;padding:4px 10px;font-size:13px;color:var(--muted);white-space:nowrap}
+.language button:hover{color:var(--accent);background:#e9f3f3}
+.language button[aria-pressed=true]{color:var(--accent);background:white;box-shadow:0 1px 3px #142a3724;font-weight:650}
+html[lang=en] #sheetRow{grid-template-columns:max-content minmax(0,1fr)}
+html[lang=en] #layerTools{flex-wrap:wrap}
+html[lang=en] .tag{max-width:54%}
+html[lang=en] #pick{padding:10px 6px;gap:4px 7px;font-size:14px}
+html[lang=en] #legendTitle{white-space:normal;line-height:1.25;overflow-wrap:anywhere;max-height:2.5em}
+html[lang=en] #legend{width:148px}
+html[lang=en] .monitor .reading{flex-wrap:nowrap}
+html[lang=en] .channel{grid-template-columns:minmax(0,1fr) 90px 27px}
+html[lang=en] .monitor{gap:4px 10px}
+@media(max-width:920px){
+ .actions{gap:8px}
+ .language button{padding:4px 8px}
+}
+@media(max-width:660px){
+ .brand small,#help .optional{display:none}
+ .actions{gap:5px}
+ .language button{padding:4px 6px;font-size:12px}
+ header{padding:0 12px}
+ .brand h1{font-size:16px}
+ html[lang=en] #legend{width:104px}
+ html[lang=en] #legendTitle{font-size:11px;bottom:calc(100% + 6px)}
+ html[lang=en] .tools{flex-shrink:0}
+ html[lang=en] #view{padding-top:26px}
+ html[lang=en] #heading{font-size:14px}
+ html[lang=en] .fileName{font-size:11px}
+ html[lang=en] .tag{padding:0 4px}
+ html[lang=en] .monitor{padding:5px 0}
+}
+@media(max-width:580px){
+ :root{--head:94px}
+ header{height:var(--head);display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:46px 42px;padding:2px 13px 4px;gap:0 8px}
+ .actions{display:contents}
+ .brand{grid-column:1;grid-row:1}
+ .language{grid-column:2;grid-row:1;justify-self:end}
+ .language button{padding:4px 10px;min-height:28px}
+ #help{grid-column:1;grid-row:2;justify-self:start;font-size:13px;padding-left:0}
+ #help .optional{display:inline}
+ #importSmall{grid-row:2;grid-column:1;justify-self:end;font-size:13px}
+ #save{grid-row:2;grid-column:2;justify-self:end;min-width:106px}
+ html[lang=en] #legend{width:95px}
+ html[lang=en] #legendTitle{font-size:10px}
+ html[lang=en] .doc h2{line-height:1.3}
+ html[lang=en] .fileName{flex-wrap:wrap;gap:2px 5px}
+ html[lang=en] .fileName .tag{max-width:100%}
+}
+@media(max-width:360px){
+ html[lang=en] #legend{width:83px}
+ html[lang=en] #help{font-size:12px}
+ html[lang=en] #importSmall{padding:5px 7px}
+}
+#guide p b{margin-inline-end:.55em}
+html[lang=en] .setting-row>span:first-child{font-size:13px}
+html[lang=en] #settings h3>span:first-child{flex:none}
+html[lang=en] .field>span:first-child{font-size:12px}
+html[lang=en] #pick small{font-size:12px}
+html[lang=en] #result{white-space:nowrap}
+html[lang=en] .monitor .reading{min-width:0}
+@media(max-width:920px){html[lang=en] #result{display:none}}
 </style>
 </head>
 <body>
@@ -208,20 +270,25 @@ body.multi #pitchInfo{min-height:18px}
 <symbol id="resetI" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></symbol>
 </defs></svg>
 <header>
- <div class="brand"><span class="mark"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 9V3h6m12 0h6v6M2 19v6h6m12 0h6v-6M6 18h3l3-11 4 14 3-9 2 6h2"/></svg></span><h1>元素分布图</h1><small>LA-ICP-MS</small></div>
- <div class="actions"><button class="plain" id="help" aria-label="使用说明"><svg><use href="#info"/></svg><span class="optional">使用说明</span></button>
- <button id="importSmall">导入</button>
- <button class="primary" id="save"><svg><use href="#download"/></svg>导出 PNG</button></div>
+ <div class="brand"><span class="mark"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 9V3h6m12 0h6v6M2 19v6h6m12 0h6v-6M6 18h3l3-11 4 14 3-9 2 6h2"/></svg></span><h1><span data-en="Element Maps">元素分布图</span></h1><small>LA-ICP-MS</small></div>
+ <div class="actions">
+ <div class="language" role="group" aria-label="界面语言" data-en-aria-label="Interface language">
+  <button id="langZh" type="button" lang="zh-CN" aria-pressed="true">中文</button>
+  <button id="langEn" type="button" lang="en" aria-pressed="false">English</button>
+ </div>
+ <button class="plain" id="help" aria-label="使用说明" data-en-aria-label="Help"><svg><use href="#info"/></svg><span class="optional"><span data-en="Help">使用说明</span></span></button>
+ <button id="importSmall"><span data-en="Import">导入</span></button>
+ <button class="primary" id="save"><svg><use href="#download"/></svg><span data-en="Export PNG">导出 PNG</span></button></div>
 </header>
 <main>
  <div class="workspace">
   <div class="row topbar">
-   <div class="doc"><h2 id="heading"></h2><div class="fileName"><span class="tag" id="kind">模拟数据</span><span class="trim" id="subtitle"></span></div></div>
+   <div class="doc"><h2 id="heading"></h2><div class="fileName"><span class="tag" id="kind"></span><span class="trim" id="subtitle"></span></div></div>
    <div class="tools">
-    <button id="minus" title="缩小" aria-label="缩小"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><output id="ratio">100%</output>
-    <button id="plus" title="放大" aria-label="放大"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+    <button id="minus" title="缩小" data-en-title="Zoom out" aria-label="缩小" data-en-aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><output id="ratio">100%</output>
+    <button id="plus" title="放大" data-en-title="Zoom in" aria-label="放大" data-en-aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
     <span class="split"></span>
-    <button id="fit" title="显示全图" aria-label="显示全图"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></button>
+    <button id="fit" title="显示全图" data-en-title="Fit to view" aria-label="显示全图" data-en-aria-label="Fit to view"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></button>
    </div>
   </div>
   <div id="view">
@@ -230,99 +297,146 @@ body.multi #pitchInfo{min-height:18px}
     <div id="ruler" hidden><span id="rulerLine"></span><span id="rulerLabel"></span></div>
    </div>
    <div id="rgbLegend" hidden>
-    <canvas id="rgbKey" role="img" aria-label="叠加配色图例"></canvas>
+    <canvas id="rgbKey" role="img" aria-label="叠加配色图例" data-en-aria-label="Overlay color key"></canvas>
     <div id="legendRows"></div>
-    <p class="note">各通道独立定标，颜色表示相对强度</p>
+    <p class="note"><span data-en="Colors show relative signals. Each channel has its own scale.">各通道独立定标，颜色表示相对强度</span></p>
     <p id="missingNote" class="note"></p>
    </div>
    <div id="legend"><div id="legendTitle"></div><canvas id="bar" width="1" height="924"></canvas><div id="ticks"></div><i id="marker" hidden></i></div>
   </div>
-  <div class="monitor"><div class="reading"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/></svg><span id="readout">移到图上查看原始值</span></div><div id="result" class="optional"></div></div>
+  <div class="monitor"><div class="reading"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/></svg><span id="readout"></span></div><div id="result" class="optional"></div></div>
  </div>
  <aside>
   <section id="input">
-   <div class="row"><h3>数据源</h3><small>仅在本机处理</small></div>
-   <div class="modes" role="group" aria-label="作图模式">
-    <button id="solo" aria-pressed="true"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="6.5"/></svg>单元素</button>
-    <button id="blend" aria-pressed="false"><svg viewBox="0 0 20 20"><circle cx="6.5" cy="7" r="4.9"/><circle cx="13.5" cy="7" r="4.9"/><circle cx="10" cy="13" r="4.9"/></svg>元素叠加</button>
+   <div class="row"><h3><span data-en="Data source">数据源</span></h3><small><span data-en="Processed locally">仅在本机处理</span></small></div>
+   <div class="modes" role="group" aria-label="作图模式" data-en-aria-label="Map mode">
+    <button id="solo" aria-pressed="true"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="6.5"/></svg><span data-en="Single">单元素</span></button>
+    <button id="blend" aria-pressed="false"><svg viewBox="0 0 20 20"><circle cx="6.5" cy="7" r="4.9"/><circle cx="13.5" cy="7" r="4.9"/><circle cx="10" cy="13" r="4.9"/></svg><span data-en="Overlay">元素叠加</span></button>
    </div>
    <input id="file" type="file" multiple accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
    <button id="pick"><svg><use href="#upload"/></svg><span>导入 XLSX</span><small>可选择或拖入 1–3 个文件</small></button>
    <div id="notice" role="alert" hidden></div>
    <div id="channels" hidden>
-    <div id="channelList" aria-label="选择调节的元素和对应颜色"></div>
+    <div id="channelList" aria-label="选择调节的元素和对应颜色" data-en-aria-label="Select channels and colors"></div>
     <div class="row" id="layerTools"><span class="note" id="layerHint"></span><button id="append" class="plain">＋ 添加元素</button></div>
-    <label id="nameRow" class="setting-row">通道名称<input id="layerName" maxlength="32" placeholder="输入通道名称"></label>
+    <label id="nameRow" class="setting-row"><span data-en="Channel name">通道名称</span><input id="layerName" maxlength="32" placeholder="输入通道名称" data-en-placeholder="Channel name"></label>
    </div>
    <div class="file"><svg><use href="#sheet"/></svg><span class="trim" id="fileLabel"></span></div>
-   <label id="sheetRow" hidden>工作表<select id="sheets"></select></label>
+   <label id="sheetRow" hidden><span data-en="Worksheet">工作表</span><select id="sheets"></select></label>
    <div id="details"></div>
    <p id="dataHint" class="note" hidden></p>
   </section>
   <section id="settings">
-   <div class="row"><h3>信号显示<span id="editName"></span></h3><button id="reset" class="plain" title="恢复到 100,000"><svg><use href="#resetI"/></svg>重置</button></div>
-   <div class="row"><label for="amount">asinh 参数</label><input id="amount" inputmode="decimal" autocomplete="off" value="100,000" aria-label="asinh 参数数值"></div>
-   <input type="range" id="slider" aria-label="拖动调整 asinh 参数" min="0" max="400" step="1" value="200">
+   <div class="row"><h3><span data-en="Display">信号显示</span><span id="editName"></span></h3><button id="reset" class="plain" title="恢复到 100,000" data-en-title="Reset to 100,000"><svg><use href="#resetI"/></svg><span data-en="Reset">重置</span></button></div>
+   <div class="row"><label for="amount"><span data-en="asinh scale">asinh 参数</span></label><input id="amount" inputmode="decimal" autocomplete="off" value="100,000" aria-label="asinh 参数数值" data-en-aria-label="asinh scale value"></div>
+   <input type="range" id="slider" aria-label="拖动调整 asinh 参数" data-en-aria-label="Adjust the asinh scale" min="0" max="400" step="1" value="200">
    <div class="axis"><span id="rangeStart">1</span><span id="rangeEnd">200,000</span></div>
    <div class="presets"><button data-k="50000">50,000</button><button data-k="100000">100,000</button><button data-k="150000">150,000</button></div>
-   <label class="setting-row">色标范围
-    <select id="limits">
-     <option value="full">全范围（最小值至最大值）</option>
-     <option value="99.9">上限 P99.9</option>
-     <option value="99.5">上限 P99.5</option>
-     <option value="99">上限 P99</option>
-     <option value="custom">自定义上下百分位</option>
+   <label class="setting-row"><span data-en="Color range">色标范围</span><select id="limits">
+     <option value="full" data-en="Full range (min to max)">全范围（最小值至最大值）</option>
+     <option value="99.9" data-en="Upper limit P99.9">上限 P99.9</option>
+     <option value="99.5" data-en="Upper limit P99.5">上限 P99.5</option>
+     <option value="99" data-en="Upper limit P99">上限 P99</option>
+     <option value="custom" data-en="Custom percentiles">自定义上下百分位</option>
     </select>
    </label>
    <div id="cutoffs" class="fields" hidden>
-    <label class="field">下限百分位<span class="unit"><input type="number" min="0" max="100" step="any" value="0" id="pLow"><span>%</span></span></label>
-    <label class="field">上限百分位<span class="unit"><input type="number" min="0" max="100" step="any" value="99.9" id="pHigh"><span>%</span></span></label>
+    <label class="field"><span data-en="Lower percentile">下限百分位</span><span class="unit"><input type="number" min="0" max="100" step="any" value="0" id="pLow"><span>%</span></span></label>
+    <label class="field"><span data-en="Upper percentile">上限百分位</span><span class="unit"><input type="number" min="0" max="100" step="any" value="99.9" id="pHigh"><span>%</span></span></label>
    </div>
    <p class="note" id="rangeInfo" aria-live="polite"></p>
   </section>
   <section>
-   <div class="row"><h3>比例尺与标注</h3><small>PNG · 600 dpi</small></div>
-   <label class="setting-row">横向比例尺
-    <select id="rulerMode">
-     <option value="spot">步距等于光斑直径</option>
-     <option value="manual">输入实际横向步距</option>
-     <option value="off">不显示</option>
+   <div class="row"><h3><span data-en="Scale bar and labels">比例尺与标注</span></h3><small>PNG · 600 dpi</small></div>
+   <label class="setting-row"><span data-en="Scale bar">横向比例尺</span><select id="rulerMode">
+     <option value="spot" data-en="Use spot diameter">步距等于光斑直径</option>
+     <option value="manual" data-en="Enter horizontal pitch">输入实际横向步距</option>
+     <option value="off" data-en="Off">不显示</option>
     </select>
    </label>
-   <label class="field" style="margin-top:8px" id="pitchRow" hidden>相邻列的中心距<span class="unit"><input id="pitch" type="number" min="0" step="any" placeholder="请输入步距"><span>µm</span></span></label>
+   <label class="field" style="margin-top:8px" id="pitchRow" hidden><span data-en="Column spacing">相邻列的中心距</span><span class="unit"><input id="pitch" type="number" min="0" step="any" placeholder="请输入步距" data-en-placeholder="Enter spacing"><span>µm</span></span></label>
    <p class="note" id="pitchInfo" aria-live="polite"></p>
    <div class="fields" id="singleLabels">
-    <label class="field">光斑直径（可选）<span class="unit"><input id="spot" type="number" min="0" step="any" placeholder="未指定"><span>µm</span></span></label>
-    <label class="field">元素或通道<input id="element" maxlength="14" value="通道 A" placeholder="输入通道名称"></label>
+    <label class="field"><span data-en="Spot diameter">光斑直径（可选）</span><span class="unit"><input id="spot" type="number" min="0" step="any" placeholder="未指定" data-en-placeholder="Optional"><span>µm</span></span></label>
+    <label class="field"><span data-en="Element or channel">元素或通道</span><input id="element" maxlength="14" value="" placeholder="输入通道名称" data-en-placeholder="Channel name"></label>
    </div>
-   <label class="field" style="margin-top:9px">标题<input id="title" maxlength="55" value="信号分布图" placeholder="留空使用默认标题"></label>
+   <label class="field" style="margin-top:9px"><span data-en="Title">标题</span><input id="title" maxlength="55" value="" placeholder="留空使用默认标题" data-en-placeholder="Leave blank for the default title"></label>
   </section>
  </aside>
 </main>
-<div id="veil" hidden>松开以导入 1–3 个 XLSX 文件</div>
+<div id="veil" hidden><span data-en="Drop 1–3 XLSX files to import">松开以导入 1–3 个 XLSX 文件</span></div>
 <div id="toast" role="status" hidden></div>
 <dialog id="chooseSheet"><form method="dialog">
- <h2>选择信号矩阵</h2><p id="sheetMessage"></p>
- <label>工作表<select id="sheetOptions"></select></label>
- <div class="row"><button value="cancel" type="button" id="skipSheet">取消导入</button><button class="primary" value="read">读取工作表</button></div>
+ <h2><span data-en="Select a signal matrix">选择信号矩阵</span></h2><p id="sheetMessage"></p>
+ <label><span data-en="Worksheet">工作表</span><select id="sheetOptions"></select></label>
+ <div class="row"><button value="cancel" type="button" id="skipSheet"><span data-en="Cancel import">取消导入</span></button><button class="primary" value="read"><span data-en="Load worksheet">读取工作表</span></button></div>
 </form></dialog>
 <dialog id="guide">
- <div class="row"><h2>使用说明</h2><button id="close" aria-label="关闭说明">关闭</button></div>
- <p><b>试用</b>　打开时显示程序生成的抽象色块。拖动 asinh 滑块观察弱信号，切换百分位查看亮区变化。选择“元素叠加”可尝试换色和混色。导入文件后，模拟数据会全部替换。</p>
- <p><b>导入</b>　可多选或拖入 1–3 个未加密的 .xlsx 文件，默认读取 Data 工作表。每格为一个测点，从 A1 开始，首行首列也作为数据。请先去掉表头、行列编号和坐标轴。可从多个工作表中选取一张。</p>
- <p><b>元素叠加</b>　一次导入 2 或 3 份已配准矩阵即可叠加。也可以先导入一份，切到“元素叠加”，点击“添加元素”。只校验行列数，不会自动配准。点击通道名称调节该通道，换色时若颜色已占用，两者自动互换。切回单元素可查看选中的通道。</p>
- <p><b>混色图例</b>　每个通道独立按 asinh 变换和选定范围映射到 0–255。红绿叠加为黄，红蓝为品红，绿蓝为青。三色等强时呈灰阶，三色均达上限时为白。图例展示相对配色，亮度由信号决定，不表示元素含量比。任一通道缺失时整格标为浅灰。</p>
- <p><b>矩阵方向</b>　A1 在左上角，向右为列，向下为行。末尾全空的行列会移除，内部空白标为灰色。保留负值和峰值，不平滑或补点。公式只读取已保存的计算结果。</p>
- <p><b>信号显示</b>　拖动滑块或输入正数。按 asinh(原始值 / 参数) 映射颜色，色标刻度保持原始数值。各图的色标可不同，请按刻度比较。</p>
- <p><b>极值</b>　单元素默认全范围，叠加默认各通道上限 P99.5。P99.9 将上限设为全表有效测点的第 99.9 百分位，保留原始最小值。自定义可同时限制两端。分位数使用线性插值，包含负值和零，排除空白。超出范围的值用两端颜色显示，无法再凭颜色区分大小。检查高值区域时可切回全范围。</p>
- <p><b>横向比例尺</b>　每列须对应等距的一个采样位置。仅在相邻光斑恰好相切时，中心距才等于直径。若光斑重叠或数据经重采样，请填实际列间距。匀速线扫可用扫描速度乘以相邻导出测点的时间间隔。横向比例尺不能推断纵向步距。</p>
- <p><b>查看与导出</b>　移动指针或轻触查看原始数值，放大后拖动可平移。请核对文件名预填的光斑直径。预览比例尺随缩放更新，导出按全图重新计算。导出 PNG 会记录色标和比例尺设置。</p>
- <p class="muted">使用新版 Chrome、Edge、Safari 或 Firefox。网页可离线使用，刷新后需重新选择文件。</p>
+ <div class="row"><h2><span data-en="Help">使用说明</span></h2><button id="close" aria-label="关闭说明" data-en-aria-label="Close help"><span data-en="Close">关闭</span></button></div>
+ <p><b><span data-en="Try the demo">试用</span></b><span data-en="Explore the simulated patterns by moving the asinh slider and changing the percentile limits. Select Overlay to experiment with RGB colors. Importing a file replaces all simulated data.">打开时显示程序生成的抽象色块。拖动 asinh 滑块观察弱信号，切换百分位查看亮区变化。选择“元素叠加”可尝试换色和混色。导入文件后，模拟数据会全部替换。</span></p>
+ <p><b><span data-en="Import">导入</span></b><span data-en="Choose or drop 1–3 unencrypted .xlsx files. The mapper looks for a sheet named Data first. You can select another worksheet. Start the numeric matrix at A1, with one measurement per cell. Remove headers and coordinate labels before importing.">可多选或拖入 1–3 个未加密的 .xlsx 文件，默认读取 Data 工作表。每格为一个测点，从 A1 开始，首行首列也作为数据。请先去掉表头、行列编号和坐标轴。可从多个工作表中选取一张。</span></p>
+ <p><b><span data-en="Overlay">元素叠加</span></b><span data-en="Import two or three aligned matrices together, or load one, select Overlay and click Add channel. The mapper checks dimensions only. Align the scans before importing. Select a channel to adjust it. Choosing a color already in use swaps the two colors. Switch to Single to view just the selected channel.">一次导入 2 或 3 份已配准矩阵即可叠加。也可以先导入一份，切到“元素叠加”，点击“添加元素”。只校验行列数，不会自动配准。点击通道名称调节该通道，换色时若颜色已占用，两者自动互换。切回单元素可查看选中的通道。</span></p>
+ <p><b><span data-en="Color mixing">混色图例</span></b><span data-en="Each channel maps to 0–255 using its own asinh scale and color limits. Red and green make yellow, red and blue make magenta, and green and blue make cyan. Equal intensities produce gray, reaching white at the upper limits. Colors show relative intensities and cannot be used to infer concentration ratios. A missing value in any channel makes the pixel light gray.">每个通道独立按 asinh 变换和选定范围映射到 0–255。红绿叠加为黄，红蓝为品红，绿蓝为青。三色等强时呈灰阶，三色均达上限时为白。图例展示相对配色，亮度由信号决定，不表示元素含量比。任一通道缺失时整格标为浅灰。</span></p>
+ <p><b><span data-en="Matrix layout">矩阵方向</span></b><span data-en="A1 is at the top left. Columns run to the right and rows run down. The mapper trims empty trailing rows and columns and shows internal blanks in gray. It preserves negative values and peaks without smoothing or interpolation. Formulas require saved results.">A1 在左上角，向右为列，向下为行。末尾全空的行列会移除，内部空白标为灰色。保留负值和峰值，不平滑或补点。公式只读取已保存的计算结果。</span></p>
+ <p><b><span data-en="Display">信号显示</span></b><span data-en="Move the slider or enter a positive number. Colors are based on asinh(signal / scale). Legend ticks show the original values. Check the color limits before comparing maps.">拖动滑块或输入正数。按 asinh(原始值 / 参数) 映射颜色，色标刻度保持原始数值。各图的色标可不同，请按刻度比较。</span></p>
+ <p><b><span data-en="Extreme values">极值</span></b><span data-en="Single maps use the full range by default. Overlays start with an upper limit of P99.5 per channel. P99.9 sets the upper limit at the 99.9th percentile and keeps the original minimum. Custom limits adjust both ends. Percentiles use linear interpolation and include negative values and zeros but exclude blanks. Values beyond the limits share the endpoint colors. Use the full range to inspect peaks.">单元素默认全范围，叠加默认各通道上限 P99.5。P99.9 将上限设为全表有效测点的第 99.9 百分位，保留原始最小值。自定义可同时限制两端。分位数使用线性插值，包含负值和零，排除空白。超出范围的值用两端颜色显示，无法再凭颜色区分大小。检查高值区域时可切回全范围。</span></p>
+ <p><b><span data-en="Scale bar">横向比例尺</span></b><span data-en="The horizontal scale bar assumes equally spaced columns. Use the spot diameter only if adjacent spots just touch. For overlapping spots or resampled data, enter the actual column spacing. For a continuous line scan, multiply scan speed by the time between exported points. The horizontal scale does not establish vertical spacing.">每列须对应等距的一个采样位置。仅在相邻光斑恰好相切时，中心距才等于直径。若光斑重叠或数据经重采样，请填实际列间距。匀速线扫可用扫描速度乘以相邻导出测点的时间间隔。横向比例尺不能推断纵向步距。</span></p>
+ <p><b><span data-en="Inspect and export">查看与导出</span></b><span data-en="Hover or tap to inspect the original values. Zoom in and drag to pan. Check any spot diameter inferred from the filename. The preview scale bar follows the zoom level. PNG export uses the full map and records the color and scale bar settings.">移动指针或轻触查看原始数值，放大后拖动可平移。请核对文件名预填的光斑直径。预览比例尺随缩放更新，导出按全图重新计算。导出 PNG 会记录色标和比例尺设置。</span></p>
+ <p class="muted"><span data-en="Use a recent version of Chrome, Edge, Safari or Firefox. The mapper works offline. Reloading the page clears imported files.">使用新版 Chrome、Edge、Safari 或 Firefox。网页可离线使用，刷新后需重新选择文件。</span></p>
 </dialog>
-<noscript>请启用 JavaScript 后重新打开此文件。</noscript>
+<noscript>请启用 JavaScript 后重新打开此文件。 Enable JavaScript and reopen this file.</noscript>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
+// Store the language preference only. Translate static nodes before loading any user data.
+let language="zh";
+const languageKey="la-icp-ms-mapper.language";
+const tr=(zh,en)=>language==="en"?en:zh;
+const channelName=(layer,index)=>tr("通道 ","Channel ")+(layer.demoId==null?index+1:"ABC"[layer.demoId]);
+const colorLabel=name=>tr(name+" 的颜色","Color for "+name);
+const localize=[];
+for(const el of document.querySelectorAll("[data-en]")){
+  const zh=el.textContent;
+  localize.push(()=>{el.textContent=tr(zh,el.dataset.en)});
+}
+for(const attr of ["title","placeholder","aria-label"]){
+  const key="data-en-"+attr;
+  for(const el of document.querySelectorAll("["+key+"]")){
+    const zh=el.getAttribute(attr);
+    localize.push(()=>el.setAttribute(attr,tr(zh,el.getAttribute(key))));
+  }
+}
+function setLanguage(next){
+  language=next;
+  document.documentElement.lang=tr("zh-CN","en");
+  document.title=tr("元素分布图 · LA-ICP-MS","Element Maps · LA-ICP-MS");
+  $("langEn").setAttribute("aria-pressed",String(next==="en"));
+  $("langZh").setAttribute("aria-pressed",String(next==="zh"));
+  for(const render of localize)render();
+}
+function changeLanguage(next){
+  if(busy||language===next)return;
+  setLanguage(next);
+  try{localStorage.setItem(languageKey,next)}catch{}
+  // Keep the current matrices, channel controls, zoom and custom labels intact.
+  layers.forEach((layer,index)=>{
+    if(layer.autoName)layer.name=channelName(layer,index);
+    if(layer.autoElement)layer.element=channelName(layer,index);
+  });
+  $("element").value=current().element;
+  clearTimeout(timer);$("toast").hidden=true;warning();
+  renderSource();renderChannels();renderLimits();rulerNote();refreshTitle();busyMode(false);
+  if(mixed())drawKey();
+  if(lastPixel<0)clearReading();else readPixel(lastPixel);
+  layout();
+}
+function initLanguage(){
+  let pref="zh";
+  try{if(localStorage.getItem(languageKey)==="en")pref="en"}catch{}
+  setLanguage(pref);
+  $("langZh").onclick=()=>changeLanguage("zh");
+  $("langEn").onclick=()=>changeLanguage("en");
+}
 const palette=[[0,1,113],[1,0,113],[0,0,114],[0,0,114],[0,0,116],[0,0,118],[0,0,118],[0,0,120],[0,0,122],[0,0,122],[0,0,122],[0,0,122],[0,0,123],[0,0,124],[0,0,124],[0,0,125],[0,0,126],[0,0,126],[0,0,130],[0,0,130],[0,0,131],[0,0,132],[0,0,132],[0,0,133],[0,0,134],[0,0,134],[0,0,136],[0,0,137],[0,0,138],[1,0,140],[1,0,140],[0,0,141],[0,0,142],[0,0,142],[0,0,144],[0,0,144],[0,0,145],[1,0,148],[1,0,149],[1,0,150],[1,0,150],[1,0,150],[0,0,152],[0,0,152],[0,1,153],[0,0,155],[0,0,155],[0,0,156],[1,0,157],[1,0,157],[0,0,158],[0,0,158],[0,0,159],[0,0,160],[0,0,160],[1,1,162],[1,1,163],[1,0,164],[0,0,167],[0,0,167],[0,0,168],[0,0,169],[0,0,169],[0,0,170],[0,0,170],[0,0,171],[0,0,174],[0,0,175],[0,0,175],[1,0,176],[1,0,176],[1,0,178],[1,0,178],[1,0,178],[0,0,181],[0,0,181],[0,0,182],[1,0,185],[1,0,185],[0,0,186],[0,0,186],[0,0,187],[0,0,188],[0,0,188],[0,0,190],[1,0,191],[1,0,192],[1,0,193],[1,0,193],[0,0,193],[0,0,194],[0,0,194],[0,0,195],[0,0,196],[0,0,196],[1,0,198],[1,0,199],[0,0,200],[0,0,203],[0,0,203],[0,0,204],[0,1,205],[0,1,205],[0,0,206],[0,0,207],[0,0,209],[1,0,211],[1,0,211],[1,0,212],[1,0,213],[1,0,213],[0,1,214],[0,0,214],[0,0,215],[0,0,217],[0,0,218],[1,1,219],[0,1,221],[0,1,221],[0,1,222],[0,1,222],[0,0,223],[1,0,225],[1,0,225],[1,0,225],[1,0,225],[1,0,226],[0,1,228],[0,1,228],[0,1,229],[0,1,230],[0,1,230],[1,0,232],[1,0,233],[0,0,235],[0,1,237],[2,1,237],[2,1,237],[1,1,238],[1,0,239],[0,0,240],[0,0,240],[0,0,240],[0,2,243],[0,2,243],[1,1,245],[0,0,247],[0,0,246],[0,0,248],[0,0,248],[0,0,249],[0,0,250],[0,0,250],[1,0,252],[0,1,253],[0,1,253],[0,0,255],[0,3,255],[0,3,255],[0,3,255],[0,3,255],[0,3,255],[1,6,255],[1,6,255],[2,6,255],[2,10,255],[2,10,255],[1,13,255],[0,13,255],[0,13,255],[0,13,255],[0,13,255],[1,16,255],[1,16,255],[1,18,255],[1,23,255],[1,21,255],[1,23,255],[1,23,255],[1,23,255],[0,25,255],[1,25,255],[1,27,255],[0,29,255],[0,29,255],[0,31,255],[0,33,255],[0,33,255],[0,34,255],[3,34,255],[0,36,255],[0,38,255],[0,36,255],[0,38,255],[2,39,255],[0,39,255],[2,43,255],[1,44,255],[1,44,255],[1,47,255],[1,47,255],[0,49,255],[0,50,255],[0,50,255],[0,54,255],[0,54,255],[0,54,255],[0,56,255],[0,56,255],[0,57,255],[0,58,255],[0,58,255],[1,61,255],[2,61,255],[1,62,255],[0,65,255],[0,65,255],[0,66,255],[0,66,255],[0,67,255],[0,70,255],[0,70,255],[0,71,255],[0,71,255],[0,71,255],[1,75,255],[0,77,255],[1,77,255],[0,79,255],[0,79,255],[0,80,255],[0,82,255],[0,81,255],[2,82,255],[2,83,255],[2,83,255],[0,88,255],[0,89,255],[0,89,255],[0,90,255],[0,90,255],[0,91,255],[0,91,255],[0,93,255],[1,96,255],[1,97,255],[0,97,255],[0,98,255],[0,98,255],[0,100,255],[0,100,255],[0,101,255],[1,104,255],[1,104,255],[1,105,255],[0,108,255],[0,108,255],[2,110,255],[2,110,255],[2,111,255],[1,112,255],[1,112,254],[0,113,255],[0,116,255],[0,116,255],[0,118,255],[1,120,255],[0.5,120.5,255],[0,123,255],[0,122,255],[0,124,255],[0,125,255],[0,124,255],[0,128,255],[0,129,255],[0,129,255],[0,131,255],[0,131,255],[0,132,255],[2,132,255],[2,133,254],[0,135,255],[0,136,255],[0,136,255],[2,140,255],[2,140,255],[1,141,255],[1,142,254],[1,142,254],[0,144,255],[2,145,255],[3,145,255],[1,147,255],[1,147,255],[0,149,255],[2,152,255],[2,152,255],[1,154,255],[1,154,254],[0,155,255],[2,156,255],[0,156,255],[2,157,255],[1,158,255],[0,159,255],[1,163,255],[1,163,255],[0,164,255],[0,165,255],[0,165,255],[0,167,255],[2,168,255],[2,168,255],[0,171,255],[0,172,255],[0,173,255],[0,174,255],[0,174,255],[2,175,255],[0,176,255],[0,176,255],[0,179,255],[0,179,255],[0,180,255],[0,183,255],[0,183,255],[1,185,255],[0,186,255],[0,186,255],[0,187,255],[0,187,255],[0,188,255],[1,190,255],[1,190,255],[3,194,255],[1,196,255],[1,196,255],[0,198,255],[0,198,255],[0,198,255],[0,200,254],[0,200,254],[0,202,255],[3,204,255],[3,204,255],[1,206,255],[1,206,255],[0,207,255],[0,208,255],[0,208,255],[2,210,255],[0,211,255],[0,212,255],[2,215,255],[0,215,255],[0,217,255],[0,218.5,254.5],[0,218,255],[1,220,255],[1,220,255],[1,220,255],[0,222,255],[0,223,255],[1,224,255],[0,226,255],[0,226,255],[3,228,255],[2,229,255],[2,229,255],[0,231,255],[0,232,255],[4,232,255],[2,233,255],[2,233,255],[2,238,255],[1,238,255],[0,239,255],[0,240,255],[0,240,255],[3,241,255],[0,243,255],[0,244,255],[0,248,255],[0,249,255],[0,249,255],[0,249,255],[0,249,255],[0,250,254],[3,251,254],[0,251,254],[0,253,254],[0,255,255],[0,255,252],[0,255,249],[0,255,249],[1,255,246],[0,255,242],[0,255,242],[0,255,240],[0,255,239],[0,255,238],[0,255,235],[0,255,235],[2,255,230],[2,255,227],[2,255,227],[0,255,224],[0,255,223],[0,255,222],[3,254,217],[3,254,216],[0,255,211],[0,255,208],[0,255,208],[0,255,206],[0,255,205],[0,255,204],[3,254,201],[3,254,200],[0,255,196],[0,255,195],[0,255,193],[0,255,188],[0,255,187],[0,255,185],[0,255,182],[0,255,182],[0,255,180],[0,255,179],[0,255,177],[0,255,173],[0,255,172],[0,255,169],[2,255,164],[2,255,164],[3,255,162],[2,255,161],[0,255,159],[0,254,156],[0,254,156],[0,255,155],[0,255,153],[0,255,152],[0,255,148],[1,255,145],[1,255,145],[0,255,139],[0,255,138],[0,255,136],[0,255,133],[0,255,133],[0,255,127],[0,255,125],[0,255,125],[0,255,120],[0,255,120],[1,255,119],[1,255,117],[1,255,116],[2,255,113],[0,255,112],[0,255,111],[0,255,103],[0,255,103],[0,255,101],[0,255,99],[0,255,98],[0,254,95],[0,254,94],[0,255,93],[0,255,89],[0,255,89],[0,255,85],[1,255,81],[1,255,81],[1,255,78],[1,255,77],[2,255,75],[1,255,71],[1,255,71],[3,255,66],[3,255,63],[3,255,63],[0,255,60],[0,254,59],[0,255,57],[0,255,55],[0,255,55],[0,255,51],[0,255,48],[0,255,48],[0,255,42],[0,255,39],[0,255,39],[0,255,37],[0,255,37],[0,255,32],[0,254,33],[0,254,33],[0,255,30],[0,255,30],[0,255,27],[1,254,21],[0,255,20],[0,255,16],[0,255,12],[0,255,12],[0,255,12],[0,255,12],[0,255,12],[1,254,7],[1,254,7],[0,255,0],[0,255,0],[0,255,0],[6,255,0],[6,255,0],[6,255,0],[13,255,0],[13,255,0],[18,255,0],[21,255,0],[18,255,0],[22,255,0],[26,255,0],[26,255,0],[30,255,0],[27,254,1],[33,255,0],[33,255,0],[33,255,0],[41,255,0],[41,255,0],[43,255,0],[48,255,0],[48,255,0],[50,255,0],[52,255,0],[52,255,0],[54,255,0],[54,255,0],[58,255,0],[63,255,0],[63,255,0],[68,255,0],[69,254,0],[70,254,0],[75,255,0],[75,255,0],[78,255,0],[84,255,4],[84,255,0],[87,255,0],[87,255,0],[88,255,0],[91,255,0],[91,255,0],[92,255,0],[95,255,0],[95,255,0],[100,255,0],[104,255,2],[106,255,0],[108,255,0],[108,255,0],[111,255,0],[113,255,0],[112,254,0],[116,255,2],[117,255,2],[121,255,2],[125,255,2],[125,255,0],[129,255,1],[131,255,0],[131,255,1],[135,255,1],[135,255,1],[136,255,1],[139,255,0],[138,255,1],[145,255,0],[148,255,0],[148,255,0],[151,255,0],[152,255,0],[154,255,0],[158,255,0],[158,255,0],[161,255,0],[165,255,0],[165,255,0],[169,255,2],[169,255,2],[171,255,2],[174,255,1],[174,255,1],[176,255,1],[179,255,0],[181,255,0],[187,255,0],[187,255,0],[189,255,0],[193,254,0],[193,254,0],[195,255,0],[198,255,0],[198,255,0],[201,255,0],[201,255,0],[204,255,0],[210,255,0],[209,254,0],[212,255,0],[214,255,1],[214,255,2],[219,255,0],[219,255,0],[224,255,0],[228,255,0],[228,255,0],[230,255,0],[232,255,0],[232,255,0],[235,255,0],[235,255,0],[237,255,0],[242,255,0],[242,255,0],[247,255,0],[249,255,0],[250,255,0],[254,255,0],[255,255,0],[255,255,1],[255,253,0],[255,253,0],[255,252,0],[255,252,0],[255,251,0],[255,248,0],[255,248,0],[255,247,0],[255,246,0],[255,246,0],[255,245,1],[254,244,0],[254,243,0],[254,241,0],[254,241,0],[255,240,1],[255,238,0],[255,238,0],[255,237,0],[255,236,0],[255,236,0],[255,234,0],[255,234,1],[255,232,0],[254,230,0],[255,230,1],[255,229,2],[255,229,2],[255,229,0],[254,227,0],[254,226,0],[255,225,1],[255,224,3],[255,224,2],[255,222,0],[255,221,0],[255,221,0],[255,219,0],[255,219,0],[255,218,0],[255,217,0],[255,217,0],[254,215,1],[254,214,2],[254,214,0],[254,211,0],[255,211,0],[255,210,1],[255,209,2],[255,209,2],[255,207,0],[255,207,0],[255,205,0],[255,203,0],[255,202,0],[255,202,0],[255,202,0],[255,202,0],[255,201,0],[255,200,1],[255,199,1],[255,197,0],[255,197,0],[255,195,0],[255,194,1],[255,194,1],[255,192,0],[255,192,0],[255,191,0],[255,190,0],[255,190,0],[255,188,1],[255,188,2],[255,188,2],[254,185,0],[255,184,1],[255,184,1],[255,182,0],[255,182,0],[255,181,0],[255,180,0],[255,180,0],[255,178,1],[255,178,1],[255,177,1],[255,175,0],[255,175,0],[255,174,0],[255,173,0],[255,172,1],[254,170,0],[255,170,0],[255,168,0],[255,166,2],[255,167,1],[255,166,0],[254,166,0],[254,165,0],[254,164,0],[255,164,0],[255,162,0],[255,159,0],[255,160,0],[255,158,0],[255,156,0],[255,157,0],[255,155,1],[255,154,2],[255,154,0],[255,153,0],[255,153,0],[255,152,0],[255,151,0],[255,151,0],[255,148,0],[255,148,0],[255,146,0],[255,144,0],[255,144,0],[255,143,0],[255,142,1],[255,142,1],[255,140,0],[255,139,0],[255,139,0],[255,138,0],[255,137,1],[255,136,0],[255,136,1],[255,135,0],[255,133,0],[255,133,0],[255,132,0],[255,131,0],[255,131,0],[255,129,1],[255,128,0],[255,126,0],[255,125,0],[255,125,0],[255,125,0],[255,125,0],[255,125,0],[255,122,1],[255,120,0],[255,120,0],[255,118,0],[255,118,0],[255,117,0],[255,115,1],[255,115,1],[255,115,1],[255,115,1],[255,115,1],[255,111,0],[255,111,0],[255,110,0],[255,108,1],[255,108,1],[255,106,0],[255,105,0],[255,105,0],[255,103,0],[255,103,0],[255,102,0],[255,101,0],[255,101,0],[255,99,0],[255,99,0],[255,98,0],[255,96,0],[255,96,0],[255,95,0],[254,93,1],[255,93,0],[255,92,1],[255,92,1],[255,91,0],[254,89,0],[254,89,0],[255,88,0],[255,87,0],[255,87,0],[255,85,0],[255,85,0],[255,83,1],[255,82,0],[255,82,0],[255,80,0],[255,79,0],[255,79,0],[255,77,0],[255,76,0],[255,74,0],[255,74,0],[255,74,0],[255,73,1],[255,73,1],[255,72,1],[255,69,0],[255,69,0],[255,69,0],[255,67,0],[255,67,0],[255,64,0],[255,63,0],[255,63,0],[255,62,0],[255,62,0],[255,62,0],[255,60,1],[255,60,1],[255,58,0],[255,56,0],[255,56,0],[255,55,0],[255,55,2],[255,54,0],[255,53,0],[255,53,0],[255,51,0],[255,51,0],[255,50,0],[255,47,0],[255,47,0],[255,47,0],[255,45,1],[255,45,1],[255,44,0],[254,42,0],[255,41,0],[255,39,0],[255,39,0],[255,38,0],[255,36,0],[255,36,0],[255,36,0],[255,34,0],[255,34,0],[255,34,0],[255,34,0],[255,31,0],[255,29,0],[255,29,0],[255,29,0],[255,29,0],[255,29,0],[255,29,0],[255,29,0],[255,29,0],[255,29,0],[255,29,0],[255,29,0],[255,29,0],[255,29,0],[255,29,0],[255,29,0],[255,29,0],[255,29,0],[255,29,0],[255,29,0],[255,29,0],[255,29,0],[255,29,0],[255,29,0],[255,29,0],[255,29,0],[255,29,0],[255,29,0],[255,29,0],[255,29,0],[255,29,0],[255,29,0],[255,29,0],[255,29,0],[255,29,0],[255,29,0],[255,29,0],[255,29,0],[255,29,0],[255,29,0],[255,29,0],[255,29,0],[255,29,0],[255,29,0],[255,29,0],[255,29,0],[255,29,0],[255,31,0]];
 const missing=[206,213,220];
 const format=(n,digits=2)=>n.toLocaleString("en-US",{maximumFractionDigits:digits});
@@ -354,40 +468,40 @@ function unpack(buffer){
   const entries=new Map();
   let e=buffer.byteLength-22;
   while(e>=Math.max(0,buffer.byteLength-65557)&&u32(e)!==0x06054b50)e--;
-  if(e<0||u32(e)!==0x06054b50)fail("无法读取这个文件，请使用未加密的 .xlsx 工作簿。");
+  if(e<0||u32(e)!==0x06054b50)fail(tr("无法读取这个文件，请使用未加密的 .xlsx 工作簿。","Use an unencrypted .xlsx workbook."));
   let at=u32(e+16);
   for(let i=0;i<u16(e+10);i++){
-    if(u32(at)!==0x02014b50)fail("工作簿目录损坏，请重新另存为 .xlsx。");
+    if(u32(at)!==0x02014b50)fail(tr("工作簿目录损坏，请重新另存为 .xlsx。","The workbook directory is damaged. Save a new .xlsx copy."));
     const n=u16(at+28),name=utf8.decode(new Uint8Array(buffer,at+46,n));
     entries.set(name,{flags:u16(at+8),method:u16(at+10),crc:u32(at+16),packed:u32(at+20),size:u32(at+24),start:u32(at+42)});
     at+=46+n+u16(at+30)+u16(at+32);
   }
   async function xml(path){
     const item=entries.get(path);
-    if(!item)fail("工作簿缺少 "+path+"，请检查文件格式。");
+    if(!item)fail(tr("工作簿缺少 ","Missing workbook component ")+path+tr("，请检查文件格式。",". Check the file format."));
     const {flags,method,crc,packed,size,start}=item;
-    if(flags&1)fail("请先将加密的表格另存为未加密的 .xlsx。");
-    if(size>128*1024*1024)fail("工作表解压后超过 128 MB，请拆分矩阵。");
+    if(flags&1)fail(tr("请先将加密的表格另存为未加密的 .xlsx。","Save an unencrypted .xlsx copy before importing."));
+    if(size>128*1024*1024)fail(tr("工作表解压后超过 128 MB，请拆分矩阵。","The uncompressed worksheet exceeds 128 MB. Split the matrix."));
     const offset=start+30+u16(start+26)+u16(start+28);
     let bytes=new Uint8Array(buffer,offset,packed);
     if(method===8){
       let ds;
-      try{ds=new DecompressionStream("deflate-raw")}catch{fail("当前浏览器不支持本地解压，请用新版 Chrome、Edge、Safari 或 Firefox 打开。")}
+      try{ds=new DecompressionStream("deflate-raw")}catch{fail(tr("当前浏览器不支持本地解压，请用新版 Chrome、Edge、Safari 或 Firefox 打开。","This browser cannot unpack the file locally. Use a recent version of Chrome, Edge, Safari or Firefox."))}
       const reader=new Blob([bytes]).stream().pipeThrough(ds).getReader();
       bytes=new Uint8Array(size);
       let cursor=0;
       while(true){
         const {done,value}=await reader.read();
         if(done)break;
-        if(cursor+value.length>size){await reader.cancel();fail("工作簿内的文件长度异常。")}
+        if(cursor+value.length>size){await reader.cancel();fail(tr("工作簿内的文件长度异常。","A file in the workbook has an invalid length."))}
         bytes.set(value,cursor);cursor+=value.length;
       }
-      if(cursor!==size)fail("工作表数据不完整。");
-    }else if(method!==0)fail("无法解压此工作簿，请用 Excel 另存为 .xlsx。");
-    if(crc32(bytes)!==crc)fail("工作簿校验失败，请重新导出。");
+      if(cursor!==size)fail(tr("工作表数据不完整。","The worksheet is incomplete."));
+    }else if(method!==0)fail(tr("无法解压此工作簿，请用 Excel 另存为 .xlsx。","Cannot unpack the workbook. Save a new .xlsx copy in Excel."));
+    if(crc32(bytes)!==crc)fail(tr("工作簿校验失败，请重新导出。","The workbook failed its integrity check. Export it again."));
     const src=(bytes[0]===255&&bytes[1]===254?new TextDecoder("utf-16le"):utf8).decode(bytes);
     const doc=new DOMParser().parseFromString(src,"application/xml");
-    if(doc.getElementsByTagName("parsererror").length)fail("无法解析工作簿中的 XML。");
+    if(doc.getElementsByTagName("parsererror").length)fail(tr("无法解析工作簿中的 XML。","Cannot read the workbook XML."));
     return doc;
   }
   return {xml,entries};
@@ -402,7 +516,7 @@ function targetPath(base,path){
   return result.join("/");
 }
 async function openWorkbook(file){
-  if(!/\.xlsx$/i.test(file.name))fail("请选择一个 .xlsx 文件。");
+  if(!/\.xlsx$/i.test(file.name))fail(tr("请选择一个 .xlsx 文件。","Choose an .xlsx file."));
   const zip=unpack(await file.arrayBuffer());
   const base="xl/workbook.xml";
   const workbook=await zip.xml(base), rels=await zip.xml("xl/_rels/workbook.xml.rels");
@@ -419,7 +533,7 @@ async function openWorkbook(file){
     const id=s.getAttribute("r:id")||Array.from(s.attributes).find(a=>a.localName==="id")?.value;
     if(paths.has(id))sheets.push({name:s.getAttribute("name"),path:paths.get(id)});
   }
-  if(!sheets.length)fail("没有找到可读取的工作表。");
+  if(!sheets.length)fail(tr("没有找到可读取的工作表。","No readable worksheets found."));
   let strings=[];
   if(zip.entries.has(stringsPath)){
     strings=Array.from(nodes(await zip.xml(stringsPath),"si"),s=>s.textContent);
@@ -434,13 +548,13 @@ function columnName(x){
 function summarize(data,w,h){
   let lo=Infinity,hi=-Infinity,count=0;
   for(const v of data)if(Number.isFinite(v)){lo=Math.min(lo,v);hi=Math.max(hi,v);count++}
-  if(!count)fail("这张工作表中没有数值，请选择另一张工作表。");
+  if(!count)fail(tr("这张工作表中没有数值，请选择另一张工作表。","No numeric values found. Select another worksheet."));
   return {data,w,h,lo,hi,count};
 }
 async function readSheet(book,index){
   const sheet=book.sheets[index],xml=await book.zip.xml(sheet.path);
   const grid=nodes(xml,"sheetData")[0];
-  if(!grid)fail("没有找到矩阵数据。");
+  if(!grid)fail(tr("没有找到矩阵数据。","No matrix data found."));
   let w=0,h=0,y=0,previous=0;
   const rows=[];
   for(let row=grid.firstElementChild;row;row=row.nextElementSibling){
@@ -452,29 +566,29 @@ async function readSheet(book,index){
       if(cell.localName!=="c")continue;
       const ref=cell.getAttribute("r")||columnName(x)+y;
       const m=/^([A-Z]+)(\d+)$/.exec(ref);
-      if(!m)fail("存在无效的单元格地址。");
+      if(!m)fail(tr("存在无效的单元格地址。","Invalid cell address."));
       x=0;
       for(const letter of m[1])x=x*26+letter.charCodeAt(0)-64;
       const iy=Number(m[2]);
-      if(x<1||iy<1||x>16384||iy>1048576||iy!==y)fail("单元格地址异常，请检查 "+ref+"。");
+      if(x<1||iy<1||x>16384||iy>1048576||iy!==y)fail(tr("单元格地址异常，请检查 ","Check the cell address at ")+ref+tr("。","."));
       const type=cell.getAttribute("t")||"n";
       let raw=null,formula=false;
       for(let child=cell.firstElementChild;child;child=child.nextElementSibling){
         if(child.localName==="f")formula=true;
         if(child.localName==="v"||child.localName==="is")raw=child.textContent;
       }
-      if(formula&&(raw===null||raw===""&&type==="n"))fail(ref+" 的公式没有缓存结果，请先在 Excel 中计算并保存。");
+      if(formula&&(raw===null||raw===""&&type==="n"))fail(ref+tr(" 的公式没有缓存结果，请先在 Excel 中计算并保存。"," has no saved formula result. Recalculate and save in Excel."));
       if(type==="s"&&raw!==null&&raw!==""){
         raw=book.strings[Number(raw)];
-        if(raw===undefined)fail(ref+" 的文本索引无效。");
+        if(raw===undefined)fail(ref+tr(" 的文本索引无效。"," has an invalid text index."));
       }
       if(raw===null||!raw.trim())continue;
       const number=Number(raw);
       if(!["n","s","inlineStr","str"].includes(type)||!Number.isFinite(number)||!/^[-+]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(raw.trim())){
-        fail(ref+" 含非数值内容，请去掉表头、坐标或错误值后再导入。");
+        fail(ref+tr(" 含非数值内容，请去掉表头、坐标或错误值后再导入。"," contains nonnumeric data. Remove headers, coordinates or errors before importing."));
       }
       w=Math.max(w,x); h=Math.max(h,y);
-      if(w*h>4000000||Math.max(w,h)>8192)fail("矩阵过大，请将每张表控制在 400 万个位置以内，单边不超过 8192。");
+      if(w*h>4000000||Math.max(w,h)>8192)fail(tr("矩阵过大，请将每张表控制在 400 万个位置以内，单边不超过 8192。","Use up to 4 million cells per sheet and 8,192 rows or columns."));
       values[x-1]=number;
     }
     if(values.length)rows.push([y-1,values]);
@@ -519,8 +633,8 @@ const map=$("map"),frame=$("frame"),ctx=map.getContext("2d",{alpha:false});
 let pixels,norm,zoom=1,panX=0,panY=0,drag=null,lastPixel=-1;
 const titleText=()=>$("title").value.trim()||defaultTitle();
 const elementText=()=>$("element").value.trim();
-const legendName=()=>[elementText(),"信号强度"].filter(Boolean).join(" ");
-const spotText=()=>!mixed()&&Number($("spot").value)>0?"光斑直径 "+Number($("spot").value)+" µm":"";
+const legendName=()=>[elementText(),tr("信号强度","Intensity")].filter(Boolean).join(" ");
+const spotText=()=>!mixed()&&Number($("spot").value)>0?tr("光斑直径 ","Spot diameter ")+Number($("spot").value)+" µm":"";
 // 水平标尺只使用相邻列的实际中心距。预览按当前可见宽度选取长度，导出使用全图。
 function pitchUm(){
   const mode=$("rulerMode").value;
@@ -545,16 +659,16 @@ function showRuler(){
   if(!bar)return;
   $("rulerLine").style.width=bar.pixels+"px";
   $("rulerLabel").textContent=($("rulerMode").value==="spot"?"≈ ":"")+bar.label;
-  $("ruler").title="横向步距 "+pitchUm()+" µm，当前缩放 "+zoom+" 倍";
+  $("ruler").title=tr("横向步距 ","Horizontal pitch ")+pitchUm()+tr(" µm，当前缩放 "," µm, zoom ")+zoom+tr(" 倍","×");
 }
 function rulerNote(){
   const manual=$("rulerMode").value==="manual",off=$("rulerMode").value==="off";
   $("pitchRow").hidden=!manual;
   const pitch=pitchUm(),el=$("pitchInfo");
   el.classList.toggle("bad",!off&&(sample.w<2||(!pitch&&manual)));
-  el.textContent=off?(mixed()?"叠加图默认隐藏比例尺。已知配准后的实际步距时可手动输入。":"预览和导出均隐藏比例尺。"):sample.w<2?"单列矩阵无法确定横向距离。":
-    manual?(pitch?"按实际横向中心距 "+pitch+" µm 绘制。":"请输入实际横向步距。"):
-    pitch?"按横向步距 "+pitch+" µm 估算。仅适用于相邻光斑恰好相切，无重叠。":"填写光斑直径后显示估算比例尺。若光斑重叠，请输入实际步距。";
+  el.textContent=off?(mixed()?tr("叠加图默认隐藏比例尺。已知配准后的实际步距时可手动输入。","Overlays hide the scale bar by default. Enter the horizontal pitch if you know it after alignment."):tr("预览和导出均隐藏比例尺。","Scale bar hidden in the preview and export.")):sample.w<2?tr("单列矩阵无法确定横向距离。","A scale bar needs at least two columns."):
+    manual?(pitch?tr("按实际横向中心距 ","Horizontal pitch ")+pitch+tr(" µm 绘制。"," µm."):tr("请输入实际横向步距。","Enter the actual horizontal pitch.")):
+    pitch?tr("按横向步距 ","Estimated pitch ")+pitch+tr(" µm 估算。仅适用于相邻光斑恰好相切，无重叠。"," µm. Use only when adjacent spots just touch."):tr("填写光斑直径后显示估算比例尺。若光斑重叠，请输入实际步距。","Enter the spot diameter for an estimated scale bar. If spots overlap, use the actual horizontal pitch.");
 }
 function calibrate(){rulerNote();layout()}
 $("rulerMode").onchange=calibrate;
@@ -575,9 +689,9 @@ function rangeFor(layer,cfg){
   let pLow=custom?parseFloat(cfg.low):0;
   let pHigh=custom?parseFloat(cfg.high):choice==="full"?100:Number(choice);
   let error="";
-  if(!(pLow>=0&&pLow<pHigh&&pHigh<=100))error="百分位须在 0 到 100 之间，且下限小于上限。";
+  if(!(pLow>=0&&pLow<pHigh&&pHigh<=100))error="invalid";
   let lo=error?s.lo:percentile(pLow),hi=error?s.hi:percentile(pHigh);
-  if(!error&&lo===hi&&choice!=="full"&&s.lo!==s.hi)error="两个分位点的信号值相同。";
+  if(!error&&lo===hi&&choice!=="full"&&s.lo!==s.hi)error="equal";
   if(error||s.lo===s.hi){lo=s.lo;hi=s.hi;pLow=0;pHigh=100}
   let above=0,below=0;
   if(lo!==s.lo||hi!==s.hi){
@@ -586,7 +700,7 @@ function rangeFor(layer,cfg){
   return {lo,hi,pLow,pHigh,above,below,restricted:pLow>0||pHigh<100,error};
 }
 function rangeText(){
-  return (limits.pLow===0?"最小值":"P"+limits.pLow)+" – "+(limits.pHigh===100?"最大值":"P"+limits.pHigh);
+  return (limits.pLow===0?tr("最小值","Min"):"P"+limits.pLow)+" – "+(limits.pHigh===100?tr("最大值","Max"):"P"+limits.pHigh);
 }
 function limitLabel(v){
   const prefix=v===limits.hi&&limits.above?"≥":v===limits.lo&&limits.below?"≤":"";
@@ -597,14 +711,17 @@ function updateRange(){
   Object.assign(cfg,{choice:$("limits").value,low:$("pLow").value,high:$("pHigh").value});
   $("cutoffs").hidden=cfg.choice!=="custom";
   limits=cfg.limits=rangeFor(current(),cfg);
-  const {lo,hi,error,above,below}=limits;
   cfg.lut=null;
+  renderLimits();
+}
+function renderLimits(){
+  const {lo,hi,error,above,below}=limits;
   const info=$("rangeInfo");
   info.classList.toggle("bad",!!error);
-  info.textContent=error?error+" 已回退至全范围。":
-    lo===hi?(mixed()?"此通道为常量，叠加时不着色。":"所有有效测点数值相同。"):
-    limits.restricted?"色标 "+levelLabel(lo)+" 至 "+levelLabel(hi)+"。低于下限 "+format(below)+" 点，高于上限 "+format(above)+" 点，原值保留。":
-    "使用全部有效测点。若少量高值压缩色阶，可试上限 P99.9。";
+  info.textContent=error?(error==="invalid"?tr("百分位须在 0 到 100 之间，且下限小于上限。","Use percentiles from 0 to 100, with the lower limit below the upper limit."):tr("两个分位点的信号值相同。","Both percentiles give the same signal."))+tr(" 已回退至全范围。"," Using the full range."):
+    lo===hi?(mixed()?tr("此通道为常量，叠加时不着色。","This channel has a constant value and adds no color."):tr("所有有效测点数值相同。","All valid points have the same value.")):
+    limits.restricted?tr("色标 ","Range ")+levelLabel(lo)+tr(" 至 "," to ")+levelLabel(hi)+tr("。低于下限 ",". Below range ")+format(below)+tr(" 点，高于上限 ",", above range ")+format(above)+tr(" 点，原值保留。",". Original values are preserved."):
+    tr("使用全部有效测点。若少量高值压缩色阶，可试上限 P99.9。","Showing the full range. Try P99.9 if a few high values hide detail.");
 }
 function applyRange(){updateRange();paint()}
 $("limits").onchange=applyRange;
@@ -618,13 +735,14 @@ function levelLabel(n){
 const scaleLabel=()=>scale<.001?String(scale):format(scale,8);
 function labels(){
   $("heading").textContent=titleText();
-  $("subtitle").textContent=[sample.w+" × "+sample.h+" 像素",spotText()].filter(Boolean).join("　·　");
+  $("subtitle").textContent=[sample.w+" × "+sample.h+tr(" 像素"," px"),spotText()].filter(Boolean).join("　·　");
   $("legendTitle").textContent=legendName();
   $("legendTitle").title=legendName();
-  map.setAttribute("aria-label",titleText()+"，"+$("subtitle").textContent);
+  map.setAttribute("aria-label",titleText()+tr("，",", ")+$("subtitle").textContent);
 }
 // 每个图层只保留一份原始矩阵。单图与叠加图分别保存显示设置。
-const colors=["红","绿","蓝"], rgbCodes=["R","G","B"], swatches=["#e33442","#0aa350","#305bea"];
+const channelColors=()=>tr(["红","绿","蓝"],["Red","Green","Blue"]);
+const rgbCodes=["R","G","B"], swatches=["#e33442","#0aa350","#305bea"];
 let layers=[],active=0,overlay=false,mixCount=0,mixTitle="",mixPitch="",mixRuler="off",adding=false;
 const current=()=>layers[active];
 const mixed=()=>overlay&&layers.length>=2;
@@ -632,7 +750,7 @@ const config=()=>mixed()?current().mix:current().solo;
 const isDemo=()=>!layers[0]?.wb;
 const sizeText=s=>s.w+" × "+s.h;
 function defaultTitle(){
-  return mixed()?"信号叠加图":"信号分布图";
+  return mixed()?tr("信号叠加图","Signal overlay"):tr("信号分布图","Signal map");
 }
 function refreshTitle(){
   $("title").value=(mixed()?mixTitle:current().title)||defaultTitle();
@@ -645,7 +763,7 @@ function newSettings(mix){
 function newLayer(wb,index,s,name){
   const file=wb?.file||"",stem=file.replace(/\.xlsx$/i,"").replace(/\s+matrix$/i,"");
   const token=stem.replace(/^.*?(?:merged_弧形A(?:_v\d+)?|[\d.]+\s*(?:[uµμ]m|微米))[\s_-]+/i,"");
-  const label=name||token.match(/(?:^|[\s_-])((?:(?:Sum|Labeled)\s+)?[A-Za-z]{1,2}\d*(?:_CPS)?)$/i)?.[1]||token||"元素";
+  const label=name||token.match(/(?:^|[\s_-])((?:(?:Sum|Labeled)\s+)?[A-Za-z]{1,2}\d*(?:_CPS)?)$/i)?.[1]||token||tr("元素","Element");
   const clean=/^(Sum|Labeled)\s|^[a-z]{1,2}\d+(_CPS)?$/i.test(token)?token:
     /_CPS.+_CPS$/i.test(token)?token:label;
   const spot=file.match(/(\d+(?:\.\d+)?)\s*(?:[uµμ]m|微米)/i)?.[1]||"";
@@ -689,9 +807,10 @@ function refreshNames(){
   const btn=$("channelList").querySelectorAll(".choose")[active];
   if(btn){
     btn.lastElementChild.textContent=current().name;
-    btn.setAttribute("aria-label","调节 "+current().name);
-    btn.parentNode.querySelector("select").setAttribute("aria-label",current().name+" 的颜色");
-    btn.parentNode.querySelector(".del").setAttribute("aria-label","移除 "+current().name);
+    btn.setAttribute("aria-label",tr("调节 ","Adjust ")+current().name);
+    btn.parentNode.querySelector("select").setAttribute("aria-label",colorLabel(current().name));
+    const del=btn.parentNode.querySelector(".del");
+    del.title=tr("移除 ","Remove ")+current().name;del.setAttribute("aria-label",del.title);
   }
   if(mixed()){drawKey();layout();if(lastPixel>=0)readMix(lastPixel)}
 }
@@ -700,37 +819,37 @@ function renderChannels(){
   $("solo").setAttribute("aria-pressed",String(!overlay));
   $("channels").hidden=!overlay&&layers.length<2;
   $("dataHint").hidden=!overlay;
-  $("dataHint").textContent=isDemo()?(layers.length===3?"交换颜色，或移除一个通道查看双色叠加。":"点击恢复模拟通道，可继续查看混色效果。"):
-    "请使用已配准、行列顺序一致的矩阵。选择已占用的颜色会互换两种颜色。";
+  $("dataHint").textContent=isDemo()?(layers.length===3?tr("交换颜色，或移除一个通道查看双色叠加。","Swap colors or remove a channel to try a two-color overlay."):tr("点击恢复模拟通道，可继续查看混色效果。","Restore a demo channel to try more color combinations.")):
+    tr("请使用已配准、行列顺序一致的矩阵。选择已占用的颜色会互换两种颜色。","Use aligned matrices with matching row and column order. Selecting a color in use swaps the two colors.");
   $("nameRow").hidden=!overlay;
   $("singleLabels").hidden=mixed();
   $("layerName").value=current().name;
   $("editName").textContent=mixed()?"· "+current().name:"";
   $("editName").title=$("editName").textContent;
   $("append").hidden=!overlay||layers.length===3;
-  $("append").textContent=isDemo()?"＋ 恢复模拟通道":"＋ 添加元素";
-  $("layerHint").textContent=!overlay?"点击名称查看单通道":layers.length===1?
-    (isDemo()?"当前为单通道":"待添加第 2 个元素"):"点击通道名称单独调节";
+  $("append").textContent=isDemo()?tr("＋ 恢复模拟通道","+ Restore channel"):tr("＋ 添加元素","+ Add channel");
+  $("layerHint").textContent=!overlay?tr("点击名称查看单通道","Select a channel to view it"):layers.length===1?
+    (isDemo()?tr("当前为单通道","One channel active"):tr("待添加第 2 个元素","Add a second channel")):tr("点击通道名称单独调节","Select a channel to adjust it");
   const rows=$("channelList");rows.replaceChildren();
   layers.forEach((l,i)=>{
     const row=document.createElement("div");row.className="channel";
     const pick=document.createElement("button");pick.className="choose";
     const label=document.createElement("span");label.className="trim";label.textContent=l.name;
-    pick.append(dot(l.color),label);pick.title=l.wb?.file||"模拟数据";
-    pick.setAttribute("aria-label","调节 "+l.name);pick.setAttribute("aria-pressed",String(active===i));
+    pick.append(dot(l.color),label);pick.title=l.wb?.file||tr("模拟数据","Simulated");
+    pick.setAttribute("aria-label",tr("调节 ","Adjust ")+l.name);pick.setAttribute("aria-pressed",String(active===i));
     pick.onclick=()=>{if(busy||i===active)return;active=i;warning();activate();rows.querySelectorAll(".choose")[i].focus()};
-    const select=document.createElement("select");select.setAttribute("aria-label",l.name+" 的颜色");
-    colors.forEach((name,c)=>select.add(new Option(rgbCodes[c]+"  "+name,c)));
+    const select=document.createElement("select");select.setAttribute("aria-label",colorLabel(l.name));
+    channelColors().forEach((name,c)=>select.add(new Option(rgbCodes[c]+"  "+name,c)));
     select.value=String(l.color);select.onchange=()=>changeColor(i,Number(select.value));
     select.hidden=!overlay;
-    const del=document.createElement("button");del.textContent="×";del.className="del";del.title="移除 "+l.name;
+    const del=document.createElement("button");del.textContent="×";del.className="del";del.title=tr("移除 ","Remove ")+l.name;
     del.setAttribute("aria-label",del.title);del.disabled=layers.length===1;del.onclick=()=>removeLayer(i);
     if(!overlay)row.style.gridTemplateColumns="minmax(0,1fr) 28px";
     row.append(pick,select,del);rows.append(row);
   });
-  $("pick").querySelector("small").textContent=!overlay?"可选择或拖入 1–3 个文件":
-    isDemo()?"选择或拖入 2–3 个文件":layers.length===1?"再选 1–2 个，或导入 3 个":
-    layers.length===2?"拖入 1 个追加，多个替换":"可选择或拖入 1–3 个文件";
+  $("pick").querySelector("small").textContent=!overlay?tr("可选择或拖入 1–3 个文件","Choose or drop 1–3 files"):
+    isDemo()?tr("选择或拖入 2–3 个文件","Choose or drop 2–3 files"):layers.length===1?tr("再选 1–2 个，或导入 3 个","Add 1–2 files or replace with 3"):
+    layers.length===2?tr("拖入 1 个追加，多个替换","Drop 1 to add, 2–3 to replace"):tr("可选择或拖入 1–3 个文件","Choose or drop 1–3 files");
 }
 function activate(resetView=false){
   const l=current(),mix=mixed();
@@ -743,20 +862,23 @@ function activate(resetView=false){
   const cfg=config();
   $("pLow").value=cfg.low;$("pHigh").value=cfg.high;$("limits").value=cfg.choice;
   updateRange();rulerNote();renderChannels();
-  $("kind").textContent=isDemo()?"模拟数据":mix?layers.length+" 元素叠加":book.sheets[sheetIndex].name;
-  $("kind").classList.add("trim");
-  $("fileLabel").textContent=book?book.file:"模拟色块 · 未导入实验数据";
-  $("fileLabel").title=$("fileLabel").textContent;
-  $("sheetRow").hidden=!book||book.sheets.length===1;
-  $("sheets").replaceChildren(...(book?.sheets||[]).map((s,i)=>new Option(s.name,i)));
-  $("sheets").value=String(sheetIndex);
-  $("details").textContent="有效测点 "+format(sample.count)+"　缺失 "+format(sample.w*sample.h-sample.count);
-  $("result").textContent=sample.count<sample.w*sample.h?"灰色表示缺失值":"全部测点有效";
+  renderSource();
   if(resetView||map.width!==sample.w||map.height!==sample.h||!pixels){
     map.width=sample.w;map.height=sample.h;pixels=ctx.createImageData(sample.w,sample.h);
     zoom=1;panX=panY=0;
   }
   refreshTitle();clearReading();setScale(cfg.scale);layout();busyMode(busy);
+}
+function renderSource(){
+  $("kind").textContent=isDemo()?tr("模拟数据","Simulated"):mixed()?layers.length+tr(" 元素叠加","-channel overlay"):book.sheets[sheetIndex].name;
+  $("kind").classList.add("trim");
+  $("fileLabel").textContent=book?book.file:tr("模拟色块 · 未导入实验数据","Demo patterns · No files loaded");
+  $("fileLabel").title=$("fileLabel").textContent;
+  $("sheetRow").hidden=!book||book.sheets.length===1;
+  $("sheets").replaceChildren(...(book?.sheets||[]).map((s,i)=>new Option(s.name,i)));
+  $("sheets").value=String(sheetIndex);
+  $("details").textContent=tr("有效测点 ","Valid ")+format(sample.count)+tr("　缺失 "," · Missing ")+format(sample.w*sample.h-sample.count);
+  $("result").textContent=sample.count<sample.w*sample.h?tr("灰色表示缺失值","Gray indicates missing data"):tr("全部测点有效","All points valid");
 }
 function setMode(yes){
   if(busy||overlay===yes)return;
@@ -768,7 +890,9 @@ function setMode(yes){
 $("solo").onclick=()=>setMode(false);
 $("blend").onclick=()=>setMode(true);
 $("layerName").oninput=()=>{
-  current().name=$("layerName").value.trim()||"通道 "+(active+1);
+  const name=$("layerName").value.trim();
+  current().autoName=!name;
+  current().name=name||channelName(current(),active);
   refreshNames();
 };
 $("layerName").onchange=()=>$("layerName").value=current().name;
@@ -777,7 +901,7 @@ $("title").oninput=()=>{
   if(mixed())mixTitle=text;else current().title=text;
   labels();
 };
-$("element").oninput=()=>{current().element=elementText();refreshTitle()};
+$("element").oninput=()=>{current().element=elementText();current().autoElement=false;refreshTitle()};
 $("spot").oninput=()=>{current().spot=$("spot").value;labels()};
 $("rulerMode").addEventListener("change",()=>{
   if(mixed())mixRuler=$("rulerMode").value;else current().ruler=$("rulerMode").value;
@@ -787,18 +911,18 @@ $("pitch").addEventListener("input",()=>{
 });
 function busyMode(state){
   busy=state;
-  for(const el of document.querySelectorAll("aside button, aside select, aside input, #importSmall, #save")){
+  for(const el of document.querySelectorAll("aside button, aside select, aside input, #importSmall, #save, .language button")){
     if(el.classList.contains("del"))el.disabled=state||layers.length===1;
     else el.disabled=state;
   }
-  $("pick").querySelector("span").textContent=state?"处理中…":mixed()&&layers.length===3&&!isDemo()?"重新导入":"导入 XLSX";
+  $("pick").querySelector("span").textContent=state?tr("处理中…","Processing…"):mixed()&&layers.length===3&&!isDemo()?tr("重新导入","Replace files"):tr("导入 XLSX","Import XLSX");
   $("save").disabled=state||sheetIndex<0;
 }
 function addDemoChannel(){
   const id=demoFields.findIndex((_,i)=>!layers.some(l=>l.demoId===i));
   if(id<0)return;
-  const layer=newLayer(null,0,demo(id),"通道 "+"ABC"[id]);
-  layer.demoId=id;
+  const layer=newLayer(null,0,demo(id),tr("通道 ","Channel ")+"ABC"[id]);
+  layer.demoId=id;layer.autoName=true;layer.autoElement=true;
   layers.push(layer);
   assignColors(layers);
 }
@@ -808,7 +932,9 @@ function startDemo(){
 }
 function checkGrid(first,next){
   if(first&&(first.w!==next.w||first.h!==next.h)){
-    fail("矩阵尺寸不一致（"+sizeText(first)+" 与 "+sizeText(next)+"）。请先配准至相同网格。");
+    const error=new Error(tr("矩阵尺寸不一致（","Matrix size mismatch (")+sizeText(first)+tr(" 与 "," and ")+sizeText(next)+tr("）。请先配准至相同网格。","). Align the scans to the same grid first."));
+    error.name="GridMismatch";
+    throw error;
   }
 }
 async function loadSheet(index){
@@ -820,7 +946,7 @@ async function loadSheet(index){
     Object.assign(current(),{s:next,index,sorted:null,solo:newSettings(false),mix:newSettings(true)});
     activate(true);
   }catch(e){
-    $("sheets").value=String(sheetIndex);warning(e.message+" 已保留当前图像。");
+    $("sheets").value=String(sheetIndex);warning(e.message+tr(" 已保留当前图像。"," The current map was kept."));
   }finally{busyMode(false)}
 }
 async function chooseMatrix(wb,reference){
@@ -829,15 +955,15 @@ async function chooseMatrix(wb,reference){
     try{
       const s=await readSheet(wb,index);checkGrid(reference,s);return newLayer(wb,index,s);
     }catch(e){
-      if(wb.sheets.length===1||e.message.includes("矩阵尺寸不一致"))throw e;
+      if(wb.sheets.length===1||e.name==="GridMismatch")throw e;
       const dialog=$("chooseSheet");
-      $("sheetMessage").textContent=wb.file+" · "+e.message+" 请选择含数值的工作表。";
+      $("sheetMessage").textContent=wb.file+" · "+e.message+tr(" 请选择含数值的工作表。"," Select a worksheet containing numbers.");
       $("sheetOptions").replaceChildren(...wb.sheets.map((s,i)=>new Option(s.name,i)));
       $("sheetOptions").value=String(index);dialog.returnValue="";
       const result=await new Promise(resolve=>{
         dialog.onclose=()=>resolve(dialog.returnValue);dialog.showModal();
       });
-      if(result!=="read")fail("已取消导入。");
+      if(result!=="read")fail(tr("已取消导入。","Import canceled."));
       index=Number($("sheetOptions").value);
     }
   }
@@ -848,7 +974,7 @@ async function importFile(files,append=false){
   const add=!isDemo()&&overlay&&(append||layers.length===1&&files.length<=2||layers.length===2&&files.length===1);
   const list=add?layers.slice():[];
   if(add&&list.length===1&&files.length===2&&files.some(f=>f.name===list[0].wb.file))list.length=0;
-  if(list.length+files.length>3){warning("最多叠加 3 个元素。请减少文件或移除一个通道。");return}
+  if(list.length+files.length>3){warning(tr("最多叠加 3 个元素。请减少文件或移除一个通道。","Use up to three channels. Choose fewer files or remove a channel."));return}
   busyMode(true);warning();
   let filename="";
   try{
@@ -862,10 +988,10 @@ async function importFile(files,append=false){
     layers=list;overlay=list.length>1||overlay;
     if(list.length===files.length){mixPitch="";mixRuler="off"}
     mixTitle="";activate(list.length===files.length);
-    if(overlay&&layers.length===1)toast("已加载第一个通道，可继续添加元素");
+    if(overlay&&layers.length===1)toast(tr("已加载第一个通道，可继续添加元素","First channel loaded. You can add another."));
   }catch(e){
-    const message=(e instanceof RangeError?"无法读取文件，请检查工作簿格式。":e.message);
-    warning(filename+" · "+message+" 已保留当前图像。");toast(message);
+    const message=(e instanceof RangeError?tr("无法读取文件，请检查工作簿格式。","Cannot read this file. Check the workbook format."):e.message);
+    warning(filename+" · "+message+tr(" 已保留当前图像。"," The current map was kept."));toast(message);
   }finally{busyMode(false)}
 }
 $("pick").onclick=$("importSmall").onclick=()=>{adding=false;$("file").click()};
@@ -946,7 +1072,7 @@ function paint(){
 function setScale(k,keepRange=false){
   if(!keepRange)rangeEnd=200000;
   if(!(k>0&&Number.isFinite(k))||k>1e15||k<1e-9){
-    $("amount").value=scaleLabel();toast("请输入 10⁻⁹ 到 10¹⁵ 之间的正数。");return;
+    $("amount").value=scaleLabel();toast(tr("请输入 10⁻⁹ 到 10¹⁵ 之间的正数。","Enter a positive number between 10⁻⁹ and 10¹⁵."));return;
   }
   scale=k;
   if(config().scale!==k)config().lut=null;
@@ -998,15 +1124,15 @@ $("minus").onclick=()=>magnify(Math.max(1,zoom/2));
 $("fit").onclick=()=>magnify(1);
 function clearReading(){
   lastPixel=-1;$("marker").hidden=true;
-  const what=isDemo()?"模拟值":"原始值";
-  $("readout").textContent=(zoom>1?"拖动平移，指向测点查看":"指向或轻触图像查看")+what;
+  const what=isDemo()?tr("模拟值","simulated values"):tr("原始值","original values");
+  $("readout").textContent=(zoom>1?tr("拖动平移，指向测点查看","Drag to pan. Hover to inspect "):tr("指向或轻触图像查看","Hover or tap to inspect "))+what;
 }
 function readPixel(i){
   lastPixel=i;
   if(mixed()){readMix(i);return}
   const v=sample.data[i],x=i%sample.w,y=Math.floor(i/sample.w);
-  $("readout").textContent=columnName(x)+(y+1)+"　"+(Number.isFinite(v)?elementText()+"  "+v.toLocaleString("en-US",{maximumSignificantDigits:15}):"缺失值");
-  if(v>limits.hi||v<limits.lo)$("readout").textContent+=v>limits.hi?" ↑ 超上限":" ↓ 低于下限";
+  $("readout").textContent=columnName(x)+(y+1)+"  "+(Number.isFinite(v)?elementText()+"  "+v.toLocaleString("en-US",{maximumSignificantDigits:15}):tr("缺失值","Missing"));
+  if(v>limits.hi||v<limits.lo)$("readout").textContent+=v>limits.hi?tr(" ↑ 超上限"," ↑ Above range"):tr(" ↓ 低于下限"," ↓ Below range");
   $("marker").hidden=!Number.isFinite(v);
   if(Number.isFinite(v))$("marker").style.top=100*(1-norm(v))+"%";
 }
@@ -1041,7 +1167,7 @@ function pngChunk(type,bytes){
 }
 async function png600(canvas,desc){
   const original=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));
-  if(!original)fail("无法生成 PNG，矩阵可能过大。");
+  if(!original)fail(tr("无法生成 PNG，矩阵可能过大。","Cannot create the PNG. The matrix may be too large."));
   const data=new Uint8Array(await original.arrayBuffer()),v=new DataView(data.buffer);
   const phys=new Uint8Array(9),p=new DataView(phys.buffer);
   p.setUint32(0,23622);p.setUint32(4,23622);phys[8]=1;
@@ -1096,7 +1222,7 @@ function readMix(i){
   panel.replaceChildren(address);
   for(const l of layers){
     const cell=document.createElement("span"),v=l.s.data[i],r=l.mix.limits;
-    const value=Number.isFinite(v)?v.toLocaleString("en-US",{maximumSignificantDigits:15}):"缺失";
+    const value=Number.isFinite(v)?v.toLocaleString("en-US",{maximumSignificantDigits:15}):tr("缺失","Missing");
     cell.append(dot(l.color),l.name+"  "+value+(v>r.hi?" ↑":v<r.lo?" ↓":""));
     panel.append(cell);
   }
@@ -1139,32 +1265,32 @@ function compact(v){
 }
 function endpoints(l){
   const {lo,hi}=l.mix.limits;
-  return lo===hi?"常量 "+compact(lo)+" · 不着色":compact(lo)+" – "+compact(hi);
+  return lo===hi?tr("常量 ","Constant ")+compact(lo)+tr(" · 不着色"," · No color"):compact(lo)+" – "+compact(hi);
 }
 let previousKey="";
 function drawKey(){
   const key=$("rgbKey"),names=JSON.stringify(layers.map(l=>[l.name,l.color]));
   if(names!==previousKey){mixKey(key,800);previousKey=names}
-  key.setAttribute("aria-label",layers.map(l=>l.name+" 为"+colors[l.color]+"色").join("，"));
+  key.setAttribute("aria-label",layers.map(l=>l.name+" · "+channelColors()[l.color]).join(tr("，",", ")));
   const rows=$("legendRows");rows.replaceChildren();
   for(const l of layers){
     const row=document.createElement("div"),name=document.createElement("div"),span=document.createElement("span");
     name.className="keyName";span.className="trim";span.textContent=l.name;span.title=l.name;
     name.append(dot(l.color),span);
     const values=document.createElement("div");values.className="keyLevels";values.textContent=endpoints(l);
-    const r=l.mix.limits;values.title="色标范围 "+r.lo+" 至 "+r.hi+"，asinh "+l.mix.scale;
+    const r=l.mix.limits;values.title=tr("色标范围 ","Color range ")+r.lo+tr(" 至 "," to ")+r.hi+tr("，asinh ",", asinh ")+l.mix.scale;
     row.append(name,values);rows.append(row);
   }
   const n=sample.data.length-mixCount;
   $("missingNote").replaceChildren();
   if(n){
     const mark=document.createElement("i");mark.className="missing";
-    $("missingNote").append(mark,format(n)+" 格有缺测");
+    $("missingNote").append(mark,format(n)+tr(" 格有缺测"," missing pixels"));
   }
 }
 function mixFilename(){
   const name=layers.map(l=>rgbCodes[l.color]+"-"+l.name).join("_");
-  return ((isDemo()?"模拟_":"")+"RGB_"+name.replace(/[\\/:*?"<>|\x00-\x1f]/g,"_").slice(0,74)+".png");
+  return ((isDemo()?tr("模拟_","Demo_"):"")+"RGB_"+name.replace(/[\\/:*?"<>|\x00-\x1f]/g,"_").slice(0,74)+".png");
 }
 function mixMetadata(){
   return JSON.stringify({mode:"additive RGB",title:titleText(),columns:sample.w,rows:sample.h,
@@ -1203,17 +1329,17 @@ function makeMixFigure(){
     g.fillStyle=swatches[l.color];g.fillRect(bx,top+37,43,43);
     text(rgbCodes[l.color]+"   "+l.name,bx+68,top+61,52,bw-70,true);
     text(endpoints(l),bx,top+119,43,bw,false,slate);
-    text("asinh  "+compact(l.mix.scale)+"    ·    "+(r.restricted?"P"+r.pLow+" – P"+r.pHigh:"全范围"),bx,top+172,41,bw,false,slate);
+    text("asinh  "+compact(l.mix.scale)+"    ·    "+(r.restricted?"P"+r.pLow+" – P"+r.pHigh:tr("全范围","Full range")),bx,top+172,41,bw,false,slate);
     top+=205;
   }
-  text([isDemo()?"模拟数据":"",w+" × "+h+" 像素","各通道独立定标"].filter(Boolean).join("    /    "),x,base,49,pw-200,false,slate);
+  text([isDemo()?tr("模拟数据","Simulated"):"",w+" × "+h+tr(" 像素"," px"),tr("各通道独立定标","Independent channel scales")].filter(Boolean).join("    /    "),x,base,49,pw-200,false,slate);
   if(mixCount<w*h){
     g.fillStyle="rgb("+missing.join(",")+")";g.fillRect(bx,base-22,44,44);
-    text("任一通道缺测",bx+69,base,47,bw-75,false,slate);
+    text(tr("任一通道缺测","Missing channel data"),bx+69,base,47,bw-75,false,slate);
   }
   if(ruler){
     g.fillStyle=ink;g.fillRect(x,base+81,ruler.pixels,16);
-    text(ruler.label+"    ·    横向步距 "+pitchUm()+" µm",x+ruler.pixels+35,base+90,48,pw-ruler.pixels-50);
+    text(ruler.label+tr("    ·    横向步距 ","    ·    Horizontal pitch ")+pitchUm()+" µm",x+ruler.pixels+35,base+90,48,pw-ruler.pixels-50);
   }
   return paper;
 }
@@ -1236,7 +1362,7 @@ function makeFigure(){
   }
   text(titleText(),x,112,85,pw-500,true);
   text("LA-ICP-MS",x+pw,112,61,400,true,slate,"right");
-  text(legendName(),bx,112,63,535,true);
+  text(legendName(),bx,112,58,475,true);
   g.imageSmoothingEnabled=false;
   g.drawImage(map,x+Math.floor((pw-iw)/2),y+Math.floor((ph-ih)/2),iw,ih);
   if(lo===hi){
@@ -1253,32 +1379,32 @@ function makeFigure(){
     text(limitLabel(value),bx+108,pos,57,430);
   }
   const base=y+ph+83;
-  const caption=[book?"":"模拟数据",spotText(),w+" × "+h+" 像素"].filter(Boolean).join("　|　");
+  const caption=[book?"":tr("模拟数据","Simulated"),spotText(),w+" × "+h+tr(" 像素"," px")].filter(Boolean).join("　|　");
   text(caption,x,base,55,pw-400,false,slate);
   if(count<w*h){
     g.fillStyle="rgb(206,213,220)";g.fillRect(x+pw-256,base-22,44,44);
-    text("缺失值",x+pw-193,base,55,193,false,slate);
+    text(tr("缺失值","Missing"),x+pw-193,base,55,193,false,slate);
   }
-  text("asinh  "+scaleLabel(),bx,base,54,530,false,slate);
+  text("asinh  "+scaleLabel(),bx,base,54,475,false,slate);
   if(ruler){
     const yy=base+91;
     g.fillStyle=ink;g.fillRect(x,yy-8,ruler.pixels,16);
     const estimated=$("rulerMode").value==="spot";
-    const note=estimated?"按直径估算":"横向步距 "+pitchUm()+" µm";
+    const note=estimated?tr("按直径估算","Estimated from spot size"):tr("横向步距 ","Horizontal pitch ")+pitchUm()+" µm";
     text((estimated?"≈ ":"")+ruler.label+"   ·   "+note,x+ruler.pixels+35,yy,49,pw*.7-ruler.pixels-50,false,ink);
   }
   if(limits.restricted){
-    text("色标  "+rangeText(),bx+520,base+91,47,1000,false,slate,"right");
+    text(tr("色标  ","Range  ")+rangeText(),bx+520,base+91,47,1000,false,slate,"right");
   }
   return paper;
 }
 $("save").onclick=async()=>{
   if(sheetIndex<0||busy)return;
-  if(!mixed()&&$("spot").value!==""&&!($("spot").valueAsNumber>0)){toast("光斑直径请填正数或留空。");$("spot").focus();return}
-  if($("rulerMode").value==="manual"&&!pitchUm()){toast("请填写横向步距，或关闭比例尺。");$("pitch").focus();return}
+  if(!mixed()&&$("spot").value!==""&&!($("spot").valueAsNumber>0)){toast(tr("光斑直径请填正数或留空。","Enter a positive spot diameter or leave it blank."));$("spot").focus();return}
+  if($("rulerMode").value==="manual"&&!pitchUm()){toast(tr("请填写横向步距，或关闭比例尺。","Enter the horizontal pitch or turn off the scale bar."));$("pitch").focus();return}
   busyMode(true);
   try{
-    const stem=book?book.file.replace(/\.xlsx$/i,""):"示例";
+    const stem=book?book.file.replace(/\.xlsx$/i,""):tr("示例","Demo");
     const suffix=limits.restricted?"_P"+limits.pLow+"-P"+limits.pHigh:"";
     const filename=mixed()?mixFilename():(stem+"_"+(elementText()||"signal")+"_asinh_"+scale+suffix+".png").replace(/[\\/:*?"<>|]/g,"_");
     const desc=mixed()?mixMetadata():JSON.stringify({source:book?book.file:"simulated",sheet:book?book.sheets[sheetIndex].name:"",element:elementText(),title:titleText(),spot_um:Number($("spot").value)||null,asinh:scale,min:sample.lo,max:sample.hi,rows:sample.h,columns:sample.w,valid:sample.count,origin:"A1",
@@ -1287,8 +1413,8 @@ $("save").onclick=async()=>{
     const url=URL.createObjectURL(output);
     const a=document.createElement("a");a.href=url;a.download=filename;
     document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
-    toast("已生成全图 PNG · 600 dpi");
-  }catch(e){toast("导出失败。"+e.message)}
+    toast(tr("已生成全图 PNG · 600 dpi","Full map exported · 600 dpi PNG"));
+  }catch(e){toast(tr("导出失败。","Export failed. ")+e.message)}
   finally{busyMode(false)}
 };
 // 浏览器释放画布后，根据当前原始矩阵和参数恢复图像及图例。
@@ -1299,6 +1425,7 @@ $("rgbKey").addEventListener("contextrestored",()=>{
   if(mixed())drawKey();
 });
 paintBar($("bar"),palette.length);
+initLanguage();
 startDemo();
 const resizeView=new ResizeObserver(layout);
 resizeView.observe($("view"));
