@@ -216,7 +216,7 @@ body.multi #pitchInfo{min-height:18px}
 <main>
  <div class="workspace">
   <div class="row topbar">
-   <div class="doc"><h2 id="heading"></h2><div class="fileName"><span class="tag" id="kind">模拟示例</span><span class="trim" id="subtitle"></span></div></div>
+   <div class="doc"><h2 id="heading"></h2><div class="fileName"><span class="tag" id="kind">模拟数据</span><span class="trim" id="subtitle"></span></div></div>
    <div class="tools">
     <button id="minus" title="缩小" aria-label="缩小"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><output id="ratio">100%</output>
     <button id="plus" title="放大" aria-label="放大"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
@@ -252,12 +252,12 @@ body.multi #pitchInfo{min-height:18px}
    <div id="channels" hidden>
     <div id="channelList" aria-label="选择调节的元素和对应颜色"></div>
     <div class="row" id="layerTools"><span class="note" id="layerHint"></span><button id="append" class="plain">＋ 添加元素</button></div>
-    <label id="nameRow" class="setting-row">通道名称<input id="layerName" maxlength="32" placeholder="输入元素名称"></label>
+    <label id="nameRow" class="setting-row">通道名称<input id="layerName" maxlength="32" placeholder="输入通道名称"></label>
    </div>
    <div class="file"><svg><use href="#sheet"/></svg><span class="trim" id="fileLabel"></span></div>
    <label id="sheetRow" hidden>工作表<select id="sheets"></select></label>
    <div id="details"></div>
-   <p id="dataHint" class="note" hidden>请使用已配准、行列顺序一致的矩阵。选择已占用的颜色会互换两种颜色。</p>
+   <p id="dataHint" class="note" hidden></p>
   </section>
   <section id="settings">
    <div class="row"><h3>信号显示<span id="editName"></span></h3><button id="reset" class="plain" title="恢复到 100,000"><svg><use href="#resetI"/></svg>重置</button></div>
@@ -293,9 +293,9 @@ body.multi #pitchInfo{min-height:18px}
    <p class="note" id="pitchInfo" aria-live="polite"></p>
    <div class="fields" id="singleLabels">
     <label class="field">光斑直径（可选）<span class="unit"><input id="spot" type="number" min="0" step="any" placeholder="未指定"><span>µm</span></span></label>
-    <label class="field">元素或通道<input id="element" maxlength="14" value="Zn" placeholder="如 Zn"></label>
+    <label class="field">元素或通道<input id="element" maxlength="14" value="通道 A" placeholder="输入通道名称"></label>
    </div>
-   <label class="field" style="margin-top:9px">标题<input id="title" maxlength="55" value="小麦籽粒切片中的锌分布" placeholder="留空使用元素名称"></label>
+   <label class="field" style="margin-top:9px">标题<input id="title" maxlength="55" value="信号分布图" placeholder="留空使用默认标题"></label>
   </section>
  </aside>
 </main>
@@ -308,6 +308,7 @@ body.multi #pitchInfo{min-height:18px}
 </form></dialog>
 <dialog id="guide">
  <div class="row"><h2>使用说明</h2><button id="close" aria-label="关闭说明">关闭</button></div>
+ <p><b>试用</b>　打开时显示程序生成的抽象色块。拖动 asinh 滑块观察弱信号，切换百分位查看亮区变化。选择“元素叠加”可尝试换色和混色。导入文件后，模拟数据会全部替换。</p>
  <p><b>导入</b>　可多选或拖入 1–3 个未加密的 .xlsx 文件，默认读取 Data 工作表。每格为一个测点，从 A1 开始，首行首列也作为数据。请先去掉表头、行列编号和坐标轴。可从多个工作表中选取一张。</p>
  <p><b>元素叠加</b>　一次导入 2 或 3 份已配准矩阵即可叠加。也可以先导入一份，切到“元素叠加”，点击“添加元素”。只校验行列数，不会自动配准。点击通道名称调节该通道，换色时若颜色已占用，两者自动互换。切回单元素可查看选中的通道。</p>
  <p><b>混色图例</b>　每个通道独立按 asinh 变换和选定范围映射到 0–255。红绿叠加为黄，红蓝为品红，绿蓝为青。三色等强时呈灰阶，三色均达上限时为白。图例展示相对配色，亮度由信号决定，不表示元素含量比。任一通道缺失时整格标为浅灰。</p>
@@ -483,37 +484,33 @@ async function readSheet(book,index){
   return summarize(arr,w,h);
 }
 
-// 程序生成的示范切片，仅用于初次打开界面。未嵌入实验文件。
-function demo(){
-  const w=344,h=316,data=new Float64Array(w*h);
-  let seed=39242;
-  function rand(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296}
-  const g=x=>Math.exp(-x*x);
+// 仅用于试用的合成场。三组信号各有强弱不同的色块和局部重叠区域。
+const demoFields=[
+  [[.24,.28,.14,.10, .55,880000],[.56,.52,.16,.095,-.48,245000],
+   [.80,.78,.085,.12,.48,480000],[.22,.79,.12,.065,-.3,65000],
+   [.79,.18,.095,.06,.25,145000],[.38,.38,.024,.024,0,1650000]],
+  [[.72,.28,.15,.12,-.32,750000],[.41,.34,.13,.095,.25,260000],
+   [.28,.67,.12,.14,-.7,485000],[.63,.83,.10,.075,.35,85000],
+   [.51,.53,.075,.06,0,200000],[.80,.47,.023,.03,0,1340000]],
+  [[.49,.73,.15,.105,.32,825000],[.80,.53,.09,.15,.15,380000],
+   [.17,.39,.105,.14,.25,220000],[.52,.16,.11,.065,-.4,165000],
+   [.49,.49,.09,.07,0,220000],[.32,.69,.026,.02,0,1520000]]
+];
+function demo(channel){
+  const w=360,h=300,data=new Float64Array(w*h);
+  const patches=demoFields[channel].map(([cx,cy,rx,ry,angle,amp])=>
+    ({cx,cy,rx,ry,c:Math.cos(angle),s:Math.sin(angle),amp}));
   for(let i=0;i<data.length;i++){
-    let x=(i%w-w*.50)/(w*.399),y=(Math.floor(i/w)-h*.5)/(h*.432);
-    const u=x*.945+y*.327,v=y*.945-x*.327;
-    const theta=Math.atan2(v,u),rad=Math.hypot(u,v);
-    const r=rad*(1+.046*Math.sin(3*theta)+.025*Math.cos(4*theta)+.009*Math.sin(8*theta)+.34*g((u+.07)*7)*Math.max(0,-v));
-    const noise=(rand()+rand()+rand()-1.5);
-    let z=90*noise;
-    if(r<1+.009*noise){
-      const crease=u+.06+.055*Math.sin(v*4);
-      const edge=r+.008*noise;
-      const embryo=Math.hypot((u-.26+.18*v)*2.45,(v-.455)*2.83);
-      const texture=1+.09*Math.sin(15*u+Math.cos(v*9)*2)+.08*Math.sin(theta*25+r*7);
-      z+=(18000+22000*r+68000*r*r*r+30000*g(5*(u-.38)))*texture;
-      z+=g((edge-.938)/.026)*(550000+230000*Math.cos(4*theta)) + g((edge-.86)/.041)*111000;
-      if(v<.175){
-        z+=g((Math.abs(crease)-.097-.055*Math.cos(v*5))/.034)*410000*g((v+.39)/.39);
-        z+=g(crease/.16)*g((v+.09)/.12)*1300000;
-        if(Math.abs(crease)<.047-.036*v&&v<-.15)z*=.025;
-      }
-      z+=g((embryo-.87)/.066)*450000+g(embryo/.76)*(180000+94000*Math.cos(16*v+u*8));
-      z+=g((u-.18)/.125)*g((v-.53)/.14)*1600000;
-      z+=g((u+.28)/.055)*g((v+.19)/.07)*1250000;
-      z*=Math.max(.15,1+.36*noise+.05*Math.sin(39*u-21*v));
+    const x=(i%w+.5)/w,y=(Math.floor(i/w)+.5)/h;
+    const u=x+.033*Math.sin(11*y+3*x)+.016*Math.cos(22*x-14*y);
+    const v=y+.038*Math.cos(12*x-4*y)+.014*Math.sin(23*y+12*x);
+    let z=-500;
+    for(const p of patches){
+      const dx=u-p.cx,dy=v-p.cy;
+      const a=(dx*p.c+dy*p.s)/p.rx,b=(dy*p.c-dx*p.s)/p.ry;
+      z+=p.amp*Math.exp(-1.1*(a*a+b*b));
     }
-    data[i]=z;
+    data[i]=Math.round(z);
   }
   return summarize(data,w,h);
 }
@@ -635,13 +632,10 @@ const config=()=>mixed()?current().mix:current().solo;
 const isDemo=()=>!layers[0]?.wb;
 const sizeText=s=>s.w+" × "+s.h;
 function defaultTitle(){
-  if(mixed())return layers.map(l=>l.name).join(" / ")+" 叠加图";
-  return elementText()==="Zn"?"小麦籽粒切片中的锌分布":(elementText()||"元素")+"信号分布";
+  return mixed()?"信号叠加图":"信号分布图";
 }
 function refreshTitle(){
-  const auto=defaultTitle();
-  $("title").dataset.auto=auto;
-  $("title").value=(mixed()?mixTitle:current().title)||auto;
+  $("title").value=(mixed()?mixTitle:current().title)||defaultTitle();
   labels();
 }
 
@@ -661,7 +655,7 @@ function newLayer(wb,index,s,name){
 }
 function assignColors(list){
   const used=new Set(list.filter(l=>l.color>=0).map(l=>l.color));
-  // 先保留已设置的颜色，再优先匹配示例通道，不依赖文件顺序。
+  // 实际工作簿仍沿用已有的通道配色，示例按 A、B、C 分配 RGB。
   for(const l of list){
     if(l.color>=0)continue;
     const name=l.name.replace(/^(sum|labeled)\s+/i,"");
@@ -706,13 +700,17 @@ function renderChannels(){
   $("solo").setAttribute("aria-pressed",String(!overlay));
   $("channels").hidden=!overlay&&layers.length<2;
   $("dataHint").hidden=!overlay;
+  $("dataHint").textContent=isDemo()?(layers.length===3?"交换颜色，或移除一个通道查看双色叠加。":"点击恢复模拟通道，可继续查看混色效果。"):
+    "请使用已配准、行列顺序一致的矩阵。选择已占用的颜色会互换两种颜色。";
   $("nameRow").hidden=!overlay;
   $("singleLabels").hidden=mixed();
   $("layerName").value=current().name;
   $("editName").textContent=mixed()?"· "+current().name:"";
   $("editName").title=$("editName").textContent;
-  $("append").hidden=!overlay||layers.length===3||isDemo();
-  $("layerHint").textContent=!overlay?"点击名称查看单通道":layers.length===1?"待添加第 2 个元素":"点击通道名称单独调节";
+  $("append").hidden=!overlay||layers.length===3;
+  $("append").textContent=isDemo()?"＋ 恢复模拟通道":"＋ 添加元素";
+  $("layerHint").textContent=!overlay?"点击名称查看单通道":layers.length===1?
+    (isDemo()?"当前为单通道":"待添加第 2 个元素"):"点击通道名称单独调节";
   const rows=$("channelList");rows.replaceChildren();
   layers.forEach((l,i)=>{
     const row=document.createElement("div");row.className="channel";
@@ -745,9 +743,9 @@ function activate(resetView=false){
   const cfg=config();
   $("pLow").value=cfg.low;$("pHigh").value=cfg.high;$("limits").value=cfg.choice;
   updateRange();rulerNote();renderChannels();
-  $("kind").textContent=(isDemo()?"模拟示例":mix?"":book.sheets[sheetIndex].name)+(mix?(isDemo()?" · ":"")+layers.length+" 元素叠加":"");
+  $("kind").textContent=isDemo()?"模拟数据":mix?layers.length+" 元素叠加":book.sheets[sheetIndex].name;
   $("kind").classList.add("trim");
-  $("fileLabel").textContent=book?book.file:"模拟切片 · 未导入实验数据";
+  $("fileLabel").textContent=book?book.file:"模拟色块 · 未导入实验数据";
   $("fileLabel").title=$("fileLabel").textContent;
   $("sheetRow").hidden=!book||book.sheets.length===1;
   $("sheets").replaceChildren(...(book?.sheets||[]).map((s,i)=>new Option(s.name,i)));
@@ -762,7 +760,9 @@ function activate(resetView=false){
 }
 function setMode(yes){
   if(busy||overlay===yes)return;
-  if(yes&&isDemo()&&layers.length===1){startDemo(true);return}
+  if(yes&&isDemo()&&layers.length===1){
+    addDemoChannel();addDemoChannel();
+  }
   overlay=yes;warning();activate();
 }
 $("solo").onclick=()=>setMode(false);
@@ -794,22 +794,17 @@ function busyMode(state){
   $("pick").querySelector("span").textContent=state?"处理中…":mixed()&&layers.length===3&&!isDemo()?"重新导入":"导入 XLSX";
   $("save").disabled=state||sheetIndex<0;
 }
-function startDemo(multi=false){
-  const z=demo();
-  const list=[newLayer(null,0,z,"Sum Zn")];
-  if(multi){
-    for(const [i,name] of ["Sum Cd","S32_CPS"].entries()){
-      const data=z.data.map((v,j)=>{
-        const x=j%z.w/z.w,y=Math.floor(j/z.w)/z.h;
-        const d=(a,b,r)=>Math.exp(-((x-a)**2+(y-b)**2)/r);
-        const f=i?d(.32,.45,.06)+.5*d(.48,.76,.03):d(.69,.66,.025)+.7*d(.3,.32,.02);
-        return v<1000?v:(.12*v+240000)*(.05+f);
-      });
-      list.push(newLayer(null,0,summarize(data,z.w,z.h),name));
-    }
-  }
-  assignColors(list);layers=list;active=0;overlay=multi;mixTitle="";mixRuler="off";mixPitch="";
-  warning();activate(true);
+function addDemoChannel(){
+  const id=demoFields.findIndex((_,i)=>!layers.some(l=>l.demoId===i));
+  if(id<0)return;
+  const layer=newLayer(null,0,demo(id),"通道 "+"ABC"[id]);
+  layer.demoId=id;
+  layers.push(layer);
+  assignColors(layers);
+}
+function startDemo(){
+  addDemoChannel();
+  activate(true);
 }
 function checkGrid(first,next){
   if(first&&(first.w!==next.w||first.h!==next.h)){
@@ -874,7 +869,10 @@ async function importFile(files,append=false){
   }finally{busyMode(false)}
 }
 $("pick").onclick=$("importSmall").onclick=()=>{adding=false;$("file").click()};
-$("append").onclick=()=>{adding=true;$("file").click()};
+$("append").onclick=()=>{
+  if(isDemo()){addDemoChannel();activate();return}
+  adding=true;$("file").click();
+};
 $("file").onchange=async e=>{
   const files=Array.from(e.target.files);e.target.value="";
   await importFile(files,adding);adding=false;
@@ -1000,7 +998,8 @@ $("minus").onclick=()=>magnify(Math.max(1,zoom/2));
 $("fit").onclick=()=>magnify(1);
 function clearReading(){
   lastPixel=-1;$("marker").hidden=true;
-  $("readout").textContent=zoom>1?"拖动平移，指向测点查看原始值":"指向或轻触图像查看原始值";
+  const what=isDemo()?"模拟值":"原始值";
+  $("readout").textContent=(zoom>1?"拖动平移，指向测点查看":"指向或轻触图像查看")+what;
 }
 function readPixel(i){
   lastPixel=i;
@@ -1292,7 +1291,13 @@ $("save").onclick=async()=>{
   }catch(e){toast("导出失败。"+e.message)}
   finally{busyMode(false)}
 };
-$("title").dataset.auto=$("title").value;
+// 浏览器释放画布后，根据当前原始矩阵和参数恢复图像及图例。
+map.addEventListener("contextrestored",paint);
+$("bar").addEventListener("contextrestored",()=>paintBar($("bar"),palette.length));
+$("rgbKey").addEventListener("contextrestored",()=>{
+  previousKey="";
+  if(mixed())drawKey();
+});
 paintBar($("bar"),palette.length);
 startDemo();
 const resizeView=new ResizeObserver(layout);
