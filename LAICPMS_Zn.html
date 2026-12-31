@@ -121,6 +121,82 @@ dialog::backdrop{background:#10293a60}dialog h2{font-size:18px}dialog p{margin:.
  #ticks span{font-size:10px}
  #view{padding-bottom:5px}.workspace{height:calc(100vw + 82px)}
 }
+/* 同一画布按需切换为多元素合成，图例不遮挡矩阵。 */
+.modes{display:grid;grid-template-columns:1fr 1fr;padding:3px;background:#edf2f4;border-radius:8px;margin-bottom:12px}
+.modes button{border:0;background:transparent;font-size:14px;color:var(--muted);border-radius:6px;min-height:32px;padding:5px 0}
+.modes [aria-pressed=true]{background:white;color:var(--accent);font-weight:650;box-shadow:0 1px 3px #142a371c}
+.modes svg{width:17px;height:17px}
+#pick small{font-size:12px}
+#pick small:after{content:none}
+#pick{flex-direction:row;flex-wrap:wrap;gap:7px}
+#pick svg{margin:0;width:19px;height:19px}
+#channelList{display:grid;gap:4px;margin-top:10px}
+.channel{display:grid;grid-template-columns:minmax(0,1fr) 77px 27px;align-items:center;gap:4px}
+.channel:has(button:only-child){min-width:0}
+.channel button{padding:5px 7px;border:1px solid transparent;min-height:34px;min-width:0}
+.channel .choose{justify-content:flex-start;gap:9px;font-size:13px}
+.channel .choose[aria-pressed=true]{background:var(--tint);border-color:#a6d4cc;color:#005954;font-weight:650}
+.channel .choose:hover{background:#eff5f6}
+.channel select{font-size:13px;padding:5px 4px;min-height:33px}
+.channel .del{font-size:20px;color:var(--muted);line-height:1}
+.channel .del:hover{color:#b93829;background:#fff3ee}
+.dot{flex:none;display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--ch);border:1px solid #071f331c}
+#layerTools{margin-top:6px;gap:4px}
+#append{font-size:13px;color:var(--accent);font-weight:600;padding:4px 3px;min-height:30px;white-space:nowrap}
+#layerHint{font-size:12px}
+#nameRow{margin-top:8px;font-size:13px}
+#nameRow input{padding:6px 9px;font-size:13px}
+#rgbLegend{flex:none;width:clamp(178px,15vw,224px);align-self:center}
+#rgbKey{display:block;width:100%;height:auto}
+#rgbLegend .note{text-align:center;margin-top:4px;line-height:1.5}
+#rgbLegend .note:empty{display:none}
+#legendRows{display:grid;gap:11px;margin:18px 0 14px;border-top:1px solid var(--line);padding-top:14px}
+.keyName{display:flex;align-items:center;gap:7px;font-weight:600;font-size:13px;min-width:0}
+.keyLevels{font-size:12px;color:var(--muted);padding-left:17px;overflow-wrap:anywhere}
+#editName{font-size:13px;color:var(--accent);font-weight:600;margin-left:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#settings h3{display:flex;align-items:center;min-width:0;white-space:nowrap}
+#reset{flex:none}
+#help:disabled{opacity:.6}
+#guide{max-height:88dvh}
+#guide .row{position:sticky;top:-24px;background:white;padding:8px 0;z-index:1}
+#guide p{font-size:13px}
+#chooseSheet select{margin:10px 0 20px}
+#chooseSheet p{overflow-wrap:anywhere}
+#veil{font-size:clamp(15px,3vw,22px);padding:16px;text-align:center}
+body.multi #readout{display:flex;flex-wrap:wrap;align-items:center;gap:3px 14px;overflow:visible;white-space:normal}
+body.multi .reading{min-width:0;flex:1}
+body.multi #readout b{color:var(--ink)}
+body.multi #readout span{white-space:normal;overflow-wrap:anywhere}
+body.multi #readout .dot{margin-right:5px}
+body.multi .monitor{min-height:68px;padding:5px 0;gap:4px}
+body.multi #result{display:none}
+body.multi #pitchInfo{min-height:18px}
+#dataHint{margin-top:8px}
+@media(max-width:920px){
+ #input{order:-2}#settings{order:-1}
+ #pick{padding:10px}
+ .channel{grid-template-columns:minmax(0,1fr) 86px 34px}
+}
+@media(max-width:660px){
+ body.multi #view{flex-direction:column;gap:10px;padding:8px 0 5px}
+ body.multi .workspace{height:calc(100vw + 264px);min-height:560px}
+ body.multi #rgbLegend{width:100%;max-width:435px;display:grid;grid-template-columns:40% minmax(0,1fr);column-gap:12px;align-items:center}
+ body.multi #rgbKey{max-width:150px;justify-self:center}
+ #legendRows{margin:0;padding:0;border:0;gap:4px}
+ .keyName,.keyLevels{font-size:11px;line-height:1.4}
+ #rgbLegend .note{grid-column:1/-1;font-size:11px}
+ body.multi .monitor{min-height:76px}
+ body.multi .reading{align-items:flex-start;font-size:11px}
+ body.multi #readout{gap:1px 9px}
+ body.multi #readout b{width:100%}
+}
+@media(max-height:695px) and (min-width:661px){
+ #rgbLegend{width:161px}
+ #legendRows{gap:6px;margin:8px 0;padding-top:8px}
+ .keyName,.keyLevels{font-size:11px}
+ #rgbLegend .note{font-size:11px}
+}
+@media(max-width:395px){#pick small{font-size:11px}}
 </style>
 </head>
 <body>
@@ -153,6 +229,12 @@ dialog::backdrop{background:#10293a60}dialog h2{font-size:18px}dialog p{margin:.
     <div id="frame"><canvas id="map" role="img" aria-label="信号分布图"></canvas></div>
     <div id="ruler" hidden><span id="rulerLine"></span><span id="rulerLabel"></span></div>
    </div>
+   <div id="rgbLegend" hidden>
+    <canvas id="rgbKey" role="img" aria-label="叠加配色图例"></canvas>
+    <div id="legendRows"></div>
+    <p class="note">各通道独立定标，颜色表示相对强度</p>
+    <p id="missingNote" class="note"></p>
+   </div>
    <div id="legend"><div id="legendTitle"></div><canvas id="bar" width="1" height="924"></canvas><div id="ticks"></div><i id="marker" hidden></i></div>
   </div>
   <div class="monitor"><div class="reading"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/></svg><span id="readout">移到图上查看原始值</span></div><div id="result" class="optional"></div></div>
@@ -160,15 +242,25 @@ dialog::backdrop{background:#10293a60}dialog h2{font-size:18px}dialog p{margin:.
  <aside>
   <section id="input">
    <div class="row"><h3>数据源</h3><small>仅在本机处理</small></div>
-   <input id="file" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
-   <button id="pick"><svg><use href="#upload"/></svg><span>导入 XLSX</span><small>点击选择或拖入一个矩阵文件</small></button>
+   <div class="modes" role="group" aria-label="作图模式">
+    <button id="solo" aria-pressed="true"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="6.5"/></svg>单元素</button>
+    <button id="blend" aria-pressed="false"><svg viewBox="0 0 20 20"><circle cx="6.5" cy="7" r="4.9"/><circle cx="13.5" cy="7" r="4.9"/><circle cx="10" cy="13" r="4.9"/></svg>元素叠加</button>
+   </div>
+   <input id="file" type="file" multiple accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
+   <button id="pick"><svg><use href="#upload"/></svg><span>导入 XLSX</span><small>可选择或拖入 1–3 个文件</small></button>
    <div id="notice" role="alert" hidden></div>
+   <div id="channels" hidden>
+    <div id="channelList" aria-label="选择调节的元素和对应颜色"></div>
+    <div class="row" id="layerTools"><span class="note" id="layerHint"></span><button id="append" class="plain">＋ 添加元素</button></div>
+    <label id="nameRow" class="setting-row">通道名称<input id="layerName" maxlength="32" placeholder="输入元素名称"></label>
+   </div>
    <div class="file"><svg><use href="#sheet"/></svg><span class="trim" id="fileLabel"></span></div>
    <label id="sheetRow" hidden>工作表<select id="sheets"></select></label>
    <div id="details"></div>
+   <p id="dataHint" class="note" hidden>请使用已配准、行列顺序一致的矩阵。选择已占用的颜色会互换两种颜色。</p>
   </section>
   <section id="settings">
-   <div class="row"><h3>信号显示</h3><button id="reset" class="plain" title="恢复到 100,000"><svg><use href="#resetI"/></svg>重置</button></div>
+   <div class="row"><h3>信号显示<span id="editName"></span></h3><button id="reset" class="plain" title="恢复到 100,000"><svg><use href="#resetI"/></svg>重置</button></div>
    <div class="row"><label for="amount">asinh 参数</label><input id="amount" inputmode="decimal" autocomplete="off" value="100,000" aria-label="asinh 参数数值"></div>
    <input type="range" id="slider" aria-label="拖动调整 asinh 参数" min="0" max="400" step="1" value="200">
    <div class="axis"><span id="rangeStart">1</span><span id="rangeEnd">200,000</span></div>
@@ -199,7 +291,7 @@ dialog::backdrop{background:#10293a60}dialog h2{font-size:18px}dialog p{margin:.
    </label>
    <label class="field" style="margin-top:8px" id="pitchRow" hidden>相邻列的中心距<span class="unit"><input id="pitch" type="number" min="0" step="any" placeholder="请输入步距"><span>µm</span></span></label>
    <p class="note" id="pitchInfo" aria-live="polite"></p>
-   <div class="fields">
+   <div class="fields" id="singleLabels">
     <label class="field">光斑直径（可选）<span class="unit"><input id="spot" type="number" min="0" step="any" placeholder="未指定"><span>µm</span></span></label>
     <label class="field">元素或通道<input id="element" maxlength="14" value="Zn" placeholder="如 Zn"></label>
    </div>
@@ -207,14 +299,21 @@ dialog::backdrop{background:#10293a60}dialog h2{font-size:18px}dialog p{margin:.
   </section>
  </aside>
 </main>
-<div id="veil" hidden>松开以导入 XLSX</div>
+<div id="veil" hidden>松开以导入 1–3 个 XLSX 文件</div>
 <div id="toast" role="status" hidden></div>
+<dialog id="chooseSheet"><form method="dialog">
+ <h2>选择信号矩阵</h2><p id="sheetMessage"></p>
+ <label>工作表<select id="sheetOptions"></select></label>
+ <div class="row"><button value="cancel" type="button" id="skipSheet">取消导入</button><button class="primary" value="read">读取工作表</button></div>
+</form></dialog>
 <dialog id="guide">
  <div class="row"><h2>使用说明</h2><button id="close" aria-label="关闭说明">关闭</button></div>
- <p><b>导入</b>　选择一个未加密的 .xlsx。每格为一个测点，从 A1 开始，首行首列也作为数据。请先去掉表头、行列编号和坐标轴。可从多个工作表中选取一张。</p>
+ <p><b>导入</b>　可多选或拖入 1–3 个未加密的 .xlsx 文件，默认读取 Data 工作表。每格为一个测点，从 A1 开始，首行首列也作为数据。请先去掉表头、行列编号和坐标轴。可从多个工作表中选取一张。</p>
+ <p><b>元素叠加</b>　一次导入 2 或 3 份已配准矩阵即可叠加。也可以先导入一份，切到“元素叠加”，点击“添加元素”。只校验行列数，不会自动配准。点击通道名称调节该通道，换色时若颜色已占用，两者自动互换。切回单元素可查看选中的通道。</p>
+ <p><b>混色图例</b>　每个通道独立按 asinh 变换和选定范围映射到 0–255。红绿叠加为黄，红蓝为品红，绿蓝为青。三色等强时呈灰阶，三色均达上限时为白。图例展示相对配色，亮度由信号决定，不表示元素含量比。任一通道缺失时整格标为浅灰。</p>
  <p><b>矩阵方向</b>　A1 在左上角，向右为列，向下为行。末尾全空的行列会移除，内部空白标为灰色。保留负值和峰值，不平滑或补点。公式只读取已保存的计算结果。</p>
  <p><b>信号显示</b>　拖动滑块或输入正数。按 asinh(原始值 / 参数) 映射颜色，色标刻度保持原始数值。各图的色标可不同，请按刻度比较。</p>
- <p><b>极值</b>　默认使用全范围。P99.9 将上限设为全表有效测点的第 99.9 百分位，保留原始最小值。自定义可同时限制两端。分位数使用线性插值，包含负值和零，排除空白。超出范围的值用两端颜色显示，无法再凭颜色区分大小。检查高值区域时可切回全范围。</p>
+ <p><b>极值</b>　单元素默认全范围，叠加默认各通道上限 P99.5。P99.9 将上限设为全表有效测点的第 99.9 百分位，保留原始最小值。自定义可同时限制两端。分位数使用线性插值，包含负值和零，排除空白。超出范围的值用两端颜色显示，无法再凭颜色区分大小。检查高值区域时可切回全范围。</p>
  <p><b>横向比例尺</b>　每列须对应等距的一个采样位置。仅在相邻光斑恰好相切时，中心距才等于直径。若光斑重叠或数据经重采样，请填实际列间距。匀速线扫可用扫描速度乘以相邻导出测点的时间间隔。横向比例尺不能推断纵向步距。</p>
  <p><b>查看与导出</b>　移动指针或轻触查看原始数值，放大后拖动可平移。请核对文件名预填的光斑直径。预览比例尺随缩放更新，导出按全图重新计算。导出 PNG 会记录色标和比例尺设置。</p>
  <p class="muted">使用新版 Chrome、Edge、Safari 或 Firefox。网页可离线使用，刷新后需重新选择文件。</p>
@@ -421,13 +520,14 @@ function demo(){
 let sample,book=null,sheetIndex=0,busy=false,scale=100000,rangeEnd=200000;
 const map=$("map"),frame=$("frame"),ctx=map.getContext("2d",{alpha:false});
 let pixels,norm,zoom=1,panX=0,panY=0,drag=null,lastPixel=-1;
-const titleText=()=>$("title").value.trim()||(elementText()+"信号分布");
+const titleText=()=>$("title").value.trim()||defaultTitle();
 const elementText=()=>$("element").value.trim();
 const legendName=()=>[elementText(),"信号强度"].filter(Boolean).join(" ");
-const spotText=()=>Number($("spot").value)>0?"光斑直径 "+Number($("spot").value)+" µm":"";
+const spotText=()=>!mixed()&&Number($("spot").value)>0?"光斑直径 "+Number($("spot").value)+" µm":"";
 // 水平标尺只使用相邻列的实际中心距。预览按当前可见宽度选取长度，导出使用全图。
 function pitchUm(){
   const mode=$("rulerMode").value;
+  if(mixed()&&mode==="spot")return null;
   if(mode==="off")return null;
   const value=$(mode==="spot"?"spot":"pitch").valueAsNumber;
   return value>0&&Number.isFinite(value*sample.w)&&value*sample.w>1e-200 ? value : null;
@@ -455,7 +555,7 @@ function rulerNote(){
   $("pitchRow").hidden=!manual;
   const pitch=pitchUm(),el=$("pitchInfo");
   el.classList.toggle("bad",!off&&(sample.w<2||(!pitch&&manual)));
-  el.textContent=off?"预览和导出均隐藏比例尺。":sample.w<2?"单列矩阵无法确定横向距离。":
+  el.textContent=off?(mixed()?"叠加图默认隐藏比例尺。已知配准后的实际步距时可手动输入。":"预览和导出均隐藏比例尺。"):sample.w<2?"单列矩阵无法确定横向距离。":
     manual?(pitch?"按实际横向中心距 "+pitch+" µm 绘制。":"请输入实际横向步距。"):
     pitch?"按横向步距 "+pitch+" µm 估算。仅适用于相邻光斑恰好相切，无重叠。":"填写光斑直径后显示估算比例尺。若光斑重叠，请输入实际步距。";
 }
@@ -465,13 +565,28 @@ $("pitch").oninput=calibrate;
 $("spot").addEventListener("input",calibrate);
 
 // 分位数基于完整的有限测点副本。换色标、缩放和拖动 asinh 时不改变原矩阵。
-let limits,sortedValues=null;
-function percentile(p){
-  if(p===0)return sample.lo;
-  if(p===100)return sample.hi;
-  if(!sortedValues)sortedValues=sample.data.filter(Number.isFinite).sort();
-  const i=(sortedValues.length-1)*(p/100),j=Math.floor(i);
-  return sortedValues[j]+(sortedValues[Math.ceil(i)]-sortedValues[j])*(i-j);
+let limits;
+function rangeFor(layer,cfg){
+  const {s}=layer,choice=cfg.choice,custom=choice==="custom";
+  function percentile(p){
+    if(p===0)return s.lo;
+    if(p===100)return s.hi;
+    if(!layer.sorted)layer.sorted=s.data.filter(Number.isFinite).sort();
+    const values=layer.sorted,i=(values.length-1)*(p/100),j=Math.floor(i);
+    return values[j]+(values[Math.ceil(i)]-values[j])*(i-j);
+  }
+  let pLow=custom?parseFloat(cfg.low):0;
+  let pHigh=custom?parseFloat(cfg.high):choice==="full"?100:Number(choice);
+  let error="";
+  if(!(pLow>=0&&pLow<pHigh&&pHigh<=100))error="百分位须在 0 到 100 之间，且下限小于上限。";
+  let lo=error?s.lo:percentile(pLow),hi=error?s.hi:percentile(pHigh);
+  if(!error&&lo===hi&&choice!=="full"&&s.lo!==s.hi)error="两个分位点的信号值相同。";
+  if(error||s.lo===s.hi){lo=s.lo;hi=s.hi;pLow=0;pHigh=100}
+  let above=0,below=0;
+  if(lo!==s.lo||hi!==s.hi){
+    for(const v of s.data){if(v>hi)above++;else if(v<lo)below++}
+  }
+  return {lo,hi,pLow,pHigh,above,below,restricted:pLow>0||pHigh<100,error};
 }
 function rangeText(){
   return (limits.pLow===0?"最小值":"P"+limits.pLow)+" – "+(limits.pHigh===100?"最大值":"P"+limits.pHigh);
@@ -481,26 +596,16 @@ function limitLabel(v){
   return prefix+levelLabel(v);
 }
 function updateRange(){
-  const choice=$("limits").value,custom=choice==="custom";
-  $("cutoffs").hidden=!custom;
-  let pLow=custom?$("pLow").valueAsNumber:0;
-  let pHigh=custom?$("pHigh").valueAsNumber:choice==="full"?100:Number(choice);
-  let error="";
-  if(!(pLow>=0&&pLow<pHigh&&pHigh<=100)){
-    error="百分位须在 0 到 100 之间，且下限小于上限。";
-  }
-  let lo=error?sample.lo:percentile(pLow),hi=error?sample.hi:percentile(pHigh);
-  if(!error&&lo===hi&&choice!=="full")error="两个分位点的信号值相同。";
-  if(error){lo=sample.lo;hi=sample.hi;pLow=0;pHigh=100}
-  let above=0,below=0;
-  if(lo!==sample.lo||hi!==sample.hi){
-    for(const v of sample.data){if(v>hi)above++;else if(v<lo)below++}
-  }
-  limits={lo,hi,pLow,pHigh,above,below,restricted:pLow>0||pHigh<100};
+  const cfg=config();
+  Object.assign(cfg,{choice:$("limits").value,low:$("pLow").value,high:$("pHigh").value});
+  $("cutoffs").hidden=cfg.choice!=="custom";
+  limits=cfg.limits=rangeFor(current(),cfg);
+  const {lo,hi,error,above,below}=limits;
+  cfg.lut=null;
   const info=$("rangeInfo");
   info.classList.toggle("bad",!!error);
   info.textContent=error?error+" 已回退至全范围。":
-    lo===hi?"所有有效测点数值相同。":
+    lo===hi?(mixed()?"此通道为常量，叠加时不着色。":"所有有效测点数值相同。"):
     limits.restricted?"色标 "+levelLabel(lo)+" 至 "+levelLabel(hi)+"。低于下限 "+format(below)+" 点，高于上限 "+format(above)+" 点，原值保留。":
     "使用全部有效测点。若少量高值压缩色阶，可试上限 P99.9。";
 }
@@ -521,96 +626,263 @@ function labels(){
   $("legendTitle").title=legendName();
   map.setAttribute("aria-label",titleText()+"，"+$("subtitle").textContent);
 }
-for(const id of ["title","element","spot"])$(id).addEventListener("input",()=>{
-  if(id==="element"&&$("title").value===$("title").dataset.auto){
-    const name=elementText()==="Zn"?"小麦籽粒切片中的锌分布":elementText()+"信号分布";
-    $("title").value=$("title").dataset.auto=name;
-  }
+// 每个图层只保留一份原始矩阵。单图与叠加图分别保存显示设置。
+const colors=["红","绿","蓝"], rgbCodes=["R","G","B"], swatches=["#e33442","#0aa350","#305bea"];
+let layers=[],active=0,overlay=false,mixCount=0,mixTitle="",mixPitch="",mixRuler="off",adding=false;
+const current=()=>layers[active];
+const mixed=()=>overlay&&layers.length>=2;
+const config=()=>mixed()?current().mix:current().solo;
+const isDemo=()=>!layers[0]?.wb;
+const sizeText=s=>s.w+" × "+s.h;
+function defaultTitle(){
+  if(mixed())return layers.map(l=>l.name).join(" / ")+" 叠加图";
+  return elementText()==="Zn"?"小麦籽粒切片中的锌分布":(elementText()||"元素")+"信号分布";
+}
+function refreshTitle(){
+  const auto=defaultTitle();
+  $("title").dataset.auto=auto;
+  $("title").value=(mixed()?mixTitle:current().title)||auto;
   labels();
-});
-function setData(next){
-  sample=next;
-  sortedValues=null;
-  $("limits").value="full";
-  $("pLow").value="0";$("pHigh").value="99.9";
-  updateRange();rulerNote();
-  $("view").style.visibility="";
-  const {w,h,count}=sample;
-  map.width=w;map.height=h;
-  pixels=ctx.createImageData(w,h);
-  $("kind").textContent=book?book.sheets[sheetIndex].name:"模拟示例";
+}
+
+function newSettings(mix){
+  return {choice:mix?"99.5":"full",low:"0",high:"99.9",scale:100000,limits:null,lut:null};
+}
+function newLayer(wb,index,s,name){
+  const file=wb?.file||"",stem=file.replace(/\.xlsx$/i,"").replace(/\s+matrix$/i,"");
+  const token=stem.replace(/^.*?(?:merged_弧形A(?:_v\d+)?|[\d.]+\s*(?:[uµμ]m|微米))[\s_-]+/i,"");
+  const label=name||token.match(/(?:^|[\s_-])((?:(?:Sum|Labeled)\s+)?[A-Za-z]{1,2}\d*(?:_CPS)?)$/i)?.[1]||token||"元素";
+  const clean=/^(Sum|Labeled)\s|^[a-z]{1,2}\d+(_CPS)?$/i.test(token)?token:
+    /_CPS.+_CPS$/i.test(token)?token:label;
+  const spot=file.match(/(\d+(?:\.\d+)?)\s*(?:[uµμ]m|微米)/i)?.[1]||"";
+  const ch=(name||clean).replace(/^Sum\s+/i,"").replace(/_CPS$/i,"");
+  return {wb,index,s,name:(name||clean).slice(0,32),color:-1,sorted:null,solo:newSettings(false),
+    mix:newSettings(true),element:ch.slice(0,14),spot,pitch:"",ruler:"spot",title:""};
+}
+function assignColors(list){
+  const used=new Set(list.filter(l=>l.color>=0).map(l=>l.color));
+  // 先保留已设置的颜色，再优先匹配示例通道，不依赖文件顺序。
+  for(const l of list){
+    if(l.color>=0)continue;
+    const name=l.name.replace(/^(sum|labeled)\s+/i,"");
+    const c=/^Cd(?=\d|_|$)/i.test(name)?0:/^S(?=\d|_|$)/i.test(name)?1:/^Zn(?=\d|_|$)/i.test(name)?2:-1;
+    if(c>=0&&!used.has(c)){l.color=c;used.add(c)}
+  }
+  for(const l of list)if(l.color<0){
+    l.color=[0,1,2].find(c=>!used.has(c));used.add(l.color);
+  }
+}
+function dot(c){
+  const el=document.createElement("i");el.className="dot";el.style.setProperty("--ch",swatches[c]);return el;
+}
+function changeColor(i,c){
+  const other=layers.find(l=>l.color===c);
+  if(other&&other!==layers[i])other.color=layers[i].color;
+  layers[i].color=c;renderChannels();
+  if(mixed())paintMix();
+  $("channelList").querySelectorAll("select")[i]?.focus();
+}
+function removeLayer(i){
+  if(busy||layers.length<2)return;
+  layers.splice(i,1);
+  active=i<active?active-1:Math.min(active,layers.length-1);
+  mixTitle="";warning();activate();
+}
+function refreshNames(){
+  $("editName").textContent=mixed()?"· "+current().name:"";
+  $("editName").title=$("editName").textContent;
+  refreshTitle();
+  const btn=$("channelList").querySelectorAll(".choose")[active];
+  if(btn){
+    btn.lastElementChild.textContent=current().name;
+    btn.setAttribute("aria-label","调节 "+current().name);
+    btn.parentNode.querySelector("select").setAttribute("aria-label",current().name+" 的颜色");
+    btn.parentNode.querySelector(".del").setAttribute("aria-label","移除 "+current().name);
+  }
+  if(mixed()){drawKey();layout();if(lastPixel>=0)readMix(lastPixel)}
+}
+function renderChannels(){
+  $("blend").setAttribute("aria-pressed",String(overlay));
+  $("solo").setAttribute("aria-pressed",String(!overlay));
+  $("channels").hidden=!overlay&&layers.length<2;
+  $("dataHint").hidden=!overlay;
+  $("nameRow").hidden=!overlay;
+  $("singleLabels").hidden=mixed();
+  $("layerName").value=current().name;
+  $("editName").textContent=mixed()?"· "+current().name:"";
+  $("editName").title=$("editName").textContent;
+  $("append").hidden=!overlay||layers.length===3||isDemo();
+  $("layerHint").textContent=!overlay?"点击名称查看单通道":layers.length===1?"待添加第 2 个元素":"点击通道名称单独调节";
+  const rows=$("channelList");rows.replaceChildren();
+  layers.forEach((l,i)=>{
+    const row=document.createElement("div");row.className="channel";
+    const pick=document.createElement("button");pick.className="choose";
+    const label=document.createElement("span");label.className="trim";label.textContent=l.name;
+    pick.append(dot(l.color),label);pick.title=l.wb?.file||"模拟数据";
+    pick.setAttribute("aria-label","调节 "+l.name);pick.setAttribute("aria-pressed",String(active===i));
+    pick.onclick=()=>{if(busy||i===active)return;active=i;warning();activate();rows.querySelectorAll(".choose")[i].focus()};
+    const select=document.createElement("select");select.setAttribute("aria-label",l.name+" 的颜色");
+    colors.forEach((name,c)=>select.add(new Option(rgbCodes[c]+"  "+name,c)));
+    select.value=String(l.color);select.onchange=()=>changeColor(i,Number(select.value));
+    select.hidden=!overlay;
+    const del=document.createElement("button");del.textContent="×";del.className="del";del.title="移除 "+l.name;
+    del.setAttribute("aria-label",del.title);del.disabled=layers.length===1;del.onclick=()=>removeLayer(i);
+    if(!overlay)row.style.gridTemplateColumns="minmax(0,1fr) 28px";
+    row.append(pick,select,del);rows.append(row);
+  });
+  $("pick").querySelector("small").textContent=!overlay?"可选择或拖入 1–3 个文件":
+    isDemo()?"选择或拖入 2–3 个文件":layers.length===1?"再选 1–2 个，或导入 3 个":
+    layers.length===2?"拖入 1 个追加，多个替换":"可选择或拖入 1–3 个文件";
+}
+function activate(resetView=false){
+  const l=current(),mix=mixed();
+  book=l.wb;sample=l.s;sheetIndex=l.index;
+  document.body.classList.toggle("multi",mix);
+  $("legend").hidden=mix;$("rgbLegend").hidden=!mix;
+  $("element").value=l.element;$("spot").value=l.spot;
+  $("rulerMode").options[0].disabled=mix;
+  $("rulerMode").value=mix?mixRuler:l.ruler;$("pitch").value=mix?mixPitch:l.pitch;
+  const cfg=config();
+  $("pLow").value=cfg.low;$("pHigh").value=cfg.high;$("limits").value=cfg.choice;
+  updateRange();rulerNote();renderChannels();
+  $("kind").textContent=(isDemo()?"模拟示例":mix?"":book.sheets[sheetIndex].name)+(mix?(isDemo()?" · ":"")+layers.length+" 元素叠加":"");
   $("kind").classList.add("trim");
   $("fileLabel").textContent=book?book.file:"模拟切片 · 未导入实验数据";
   $("fileLabel").title=$("fileLabel").textContent;
-  $("details").replaceChildren();
-  for(const value of ["有效测点 "+format(count),"缺失 "+format(w*h-count)]){
-    const el=document.createElement("span");el.textContent=value;$("details").append(el);
-  }
-  $("result").textContent=w*h-count?"灰色表示缺失值":"全部测点有效";
   $("sheetRow").hidden=!book||book.sheets.length===1;
+  $("sheets").replaceChildren(...(book?.sheets||[]).map((s,i)=>new Option(s.name,i)));
   $("sheets").value=String(sheetIndex);
-  zoom=1;panX=panY=0;labels();clearReading();setScale(100000);layout();
+  $("details").textContent="有效测点 "+format(sample.count)+"　缺失 "+format(sample.w*sample.h-sample.count);
+  $("result").textContent=sample.count<sample.w*sample.h?"灰色表示缺失值":"全部测点有效";
+  if(resetView||map.width!==sample.w||map.height!==sample.h||!pixels){
+    map.width=sample.w;map.height=sample.h;pixels=ctx.createImageData(sample.w,sample.h);
+    zoom=1;panX=panY=0;
+  }
+  refreshTitle();clearReading();setScale(cfg.scale);layout();busyMode(busy);
 }
+function setMode(yes){
+  if(busy||overlay===yes)return;
+  if(yes&&isDemo()&&layers.length===1){startDemo(true);return}
+  overlay=yes;warning();activate();
+}
+$("solo").onclick=()=>setMode(false);
+$("blend").onclick=()=>setMode(true);
+$("layerName").oninput=()=>{
+  current().name=$("layerName").value.trim()||"通道 "+(active+1);
+  refreshNames();
+};
+$("layerName").onchange=()=>$("layerName").value=current().name;
+$("title").oninput=()=>{
+  const text=$("title").value.trim();
+  if(mixed())mixTitle=text;else current().title=text;
+  labels();
+};
+$("element").oninput=()=>{current().element=elementText();refreshTitle()};
+$("spot").oninput=()=>{current().spot=$("spot").value;labels()};
+$("rulerMode").addEventListener("change",()=>{
+  if(mixed())mixRuler=$("rulerMode").value;else current().ruler=$("rulerMode").value;
+});
+$("pitch").addEventListener("input",()=>{
+  if(mixed())mixPitch=$("pitch").value;else current().pitch=$("pitch").value;
+});
 function busyMode(state){
   busy=state;
-  for(const key of ["pick","sheets","save","importSmall"])$(key).disabled=state;
+  for(const el of document.querySelectorAll("aside button, aside select, aside input, #importSmall, #save")){
+    if(el.classList.contains("del"))el.disabled=state||layers.length===1;
+    else el.disabled=state;
+  }
+  $("pick").querySelector("span").textContent=state?"处理中…":mixed()&&layers.length===3&&!isDemo()?"重新导入":"导入 XLSX";
   $("save").disabled=state||sheetIndex<0;
-  $("pick").querySelector("span").textContent=state?"处理中…":"导入 XLSX";
+}
+function startDemo(multi=false){
+  const z=demo();
+  const list=[newLayer(null,0,z,"Sum Zn")];
+  if(multi){
+    for(const [i,name] of ["Sum Cd","S32_CPS"].entries()){
+      const data=z.data.map((v,j)=>{
+        const x=j%z.w/z.w,y=Math.floor(j/z.w)/z.h;
+        const d=(a,b,r)=>Math.exp(-((x-a)**2+(y-b)**2)/r);
+        const f=i?d(.32,.45,.06)+.5*d(.48,.76,.03):d(.69,.66,.025)+.7*d(.3,.32,.02);
+        return v<1000?v:(.12*v+240000)*(.05+f);
+      });
+      list.push(newLayer(null,0,summarize(data,z.w,z.h),name));
+    }
+  }
+  assignColors(list);layers=list;active=0;overlay=multi;mixTitle="";mixRuler="off";mixPitch="";
+  warning();activate(true);
+}
+function checkGrid(first,next){
+  if(first&&(first.w!==next.w||first.h!==next.h)){
+    fail("矩阵尺寸不一致（"+sizeText(first)+" 与 "+sizeText(next)+"）。请先配准至相同网格。");
+  }
 }
 async function loadSheet(index){
   if(busy||!book)return;
   busyMode(true);warning();
   try{
     const next=await readSheet(book,index);
-    sheetIndex=index;setData(next);
+    checkGrid(layers.find(l=>l!==current())?.s,next);
+    Object.assign(current(),{s:next,index,sorted:null,solo:newSettings(false),mix:newSettings(true)});
+    activate(true);
   }catch(e){
-    $("sheets").value=sheetIndex>=0?String(sheetIndex):"";
-    warning(e.message+(sheetIndex>=0?" 保留上一次成功载入的图像。":" 请选择另一张工作表。"));
+    $("sheets").value=String(sheetIndex);warning(e.message+" 已保留当前图像。");
   }finally{busyMode(false)}
 }
-async function importFile(list){
-  if(busy)return;
-  if(list.length!==1){warning("请一次拖入一个 .xlsx 表格。");return}
-  busyMode(true);warning();
-  try{
-    const wb=await openWorkbook(list[0]);
-    const index=Math.max(0,wb.sheets.findIndex(s=>s.name.toLowerCase()==="data"));
-    let data,error;
-    try{data=await readSheet(wb,index)}catch(e){error=e}
-    if(!data&&wb.sheets.length===1)throw error;
-    book=wb;
-    $("sheets").replaceChildren(...wb.sheets.map((s,i)=>new Option(s.name,String(i))));
-    const match=book.file.match(/(\d+(?:\.\d+)?)\s*(?:[uµμ]m|微米)/i);
-    const ch=book.file.match(/(?:^|[\s_-])(?:sum\s+)?([a-z]{1,2}\d{0,3})(?:_CPS)?\s+matrix/i);
-    $("rulerMode").value="spot";$("pitch").value="";
-    $("spot").value=match?match[1]:"";
-    $("element").value=ch?ch[1]:"Zn";
-    const channel=elementText();
-    $("title").value=$("title").dataset.auto=channel==="Zn"?"小麦籽粒切片中的锌分布":channel+"信号分布";
-    if(!data){
-      sheetIndex=-1;
-      $("sheetRow").hidden=false;$("sheets").value="";$("fileLabel").textContent=wb.file;
-      $("details").textContent="请选择可用的工作表";
-      $("kind").textContent="等待选择";$("heading").textContent="请选择工作表";$("subtitle").textContent="";
-      $("view").style.visibility="hidden";$("result").textContent="";clearReading();
-      warning(error.message+" 请从工作表列表选择数据。");
-    }else{
-      sheetIndex=index;setData(data);
+async function chooseMatrix(wb,reference){
+  let index=Math.max(0,wb.sheets.findIndex(s=>s.name.toLowerCase()==="data"));
+  for(;;){
+    try{
+      const s=await readSheet(wb,index);checkGrid(reference,s);return newLayer(wb,index,s);
+    }catch(e){
+      if(wb.sheets.length===1||e.message.includes("矩阵尺寸不一致"))throw e;
+      const dialog=$("chooseSheet");
+      $("sheetMessage").textContent=wb.file+" · "+e.message+" 请选择含数值的工作表。";
+      $("sheetOptions").replaceChildren(...wb.sheets.map((s,i)=>new Option(s.name,i)));
+      $("sheetOptions").value=String(index);dialog.returnValue="";
+      const result=await new Promise(resolve=>{
+        dialog.onclose=()=>resolve(dialog.returnValue);dialog.showModal();
+      });
+      if(result!=="read")fail("已取消导入。");
+      index=Number($("sheetOptions").value);
     }
-  }catch(e){warning((e instanceof RangeError?"无法读取文件，请检查工作簿格式。":e.message)+" 未替换当前图像。")}
-  finally{busyMode(false)}
+  }
 }
-$("pick").onclick=$("importSmall").onclick=()=>$("file").click();
+$("skipSheet").onclick=()=>$("chooseSheet").close("cancel");
+async function importFile(files,append=false){
+  if(busy||!files.length)return;
+  const add=!isDemo()&&overlay&&(append||layers.length===1&&files.length<=2||layers.length===2&&files.length===1);
+  const list=add?layers.slice():[];
+  if(add&&list.length===1&&files.length===2&&files.some(f=>f.name===list[0].wb.file))list.length=0;
+  if(list.length+files.length>3){warning("最多叠加 3 个元素。请减少文件或移除一个通道。");return}
+  busyMode(true);warning();
+  let filename="";
+  try{
+    for(const file of files){
+      filename=file.name;
+      const wb=await openWorkbook(file);
+      list.push(await chooseMatrix(wb,list[0]?.s));
+    }
+    assignColors(list);
+    active=add&&list.length>files.length?layers.length:0;
+    layers=list;overlay=list.length>1||overlay;
+    if(list.length===files.length){mixPitch="";mixRuler="off"}
+    mixTitle="";activate(list.length===files.length);
+    if(overlay&&layers.length===1)toast("已加载第一个通道，可继续添加元素");
+  }catch(e){
+    const message=(e instanceof RangeError?"无法读取文件，请检查工作簿格式。":e.message);
+    warning(filename+" · "+message+" 已保留当前图像。");toast(message);
+  }finally{busyMode(false)}
+}
+$("pick").onclick=$("importSmall").onclick=()=>{adding=false;$("file").click()};
+$("append").onclick=()=>{adding=true;$("file").click()};
 $("file").onchange=async e=>{
   const files=Array.from(e.target.files);e.target.value="";
-  if(files.length)await importFile(files);
+  await importFile(files,adding);adding=false;
 };
 $("sheets").onchange=e=>loadSheet(Number(e.target.value));
 window.addEventListener("dragover",e=>{e.preventDefault();if(e.dataTransfer.types.includes("Files"))$("veil").hidden=false});
 window.addEventListener("dragleave",e=>{if(!e.relatedTarget)$("veil").hidden=true});
-window.addEventListener("drop",e=>{e.preventDefault();$("veil").hidden=true;importFile(e.dataTransfer.files)});
-
-
+window.addEventListener("drop",e=>{e.preventDefault();$("veil").hidden=true;importFile(Array.from(e.dataTransfer.files))});
 // 数据映射与 plot_zn.py 使用相同的 asinh 公式、色带及缺失值颜色。
 function colorAt(out,offset,level){
   if(!Number.isFinite(level)){
@@ -663,6 +935,7 @@ function displayTicks(){
   }
 }
 function paint(){
+  if(mixed()){paintMix();return}
   const {data}=sample,{lo,hi}=limits;
   const start=Math.asinh(lo/scale),span=Math.asinh(hi/scale)-start;
   norm=span===0 ? (x=>Number.isFinite(x) ? 0.5 : NaN) : (x=>clamp((Math.asinh(x/scale)-start)/span,0,1));
@@ -678,6 +951,8 @@ function setScale(k,keepRange=false){
     $("amount").value=scaleLabel();toast("请输入 10⁻⁹ 到 10¹⁵ 之间的正数。");return;
   }
   scale=k;
+  if(config().scale!==k)config().lut=null;
+  config().scale=k;
   if(k>rangeEnd)rangeEnd=Math.ceil(k/100000)*100000;
   $("rangeEnd").textContent=format(rangeEnd);
   $("slider").value=Math.round(k*400/rangeEnd);
@@ -705,14 +980,15 @@ function transform(){
 function layout(){
   const view=$("view"),cs=getComputedStyle(view);
   $("ruler").hidden=!scaleBar(1);
-  const h=view.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-$("ruler").offsetHeight;
-  const w=view.clientWidth-$("legend").offsetWidth-parseFloat(cs.columnGap);
+  const key=mixed()?$("rgbLegend"):$("legend"),column=cs.flexDirection==="column";
+  const h=view.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-$("ruler").offsetHeight-(column?key.offsetHeight+parseFloat(cs.rowGap):0);
+  const w=view.clientWidth-(column?0:key.offsetWidth+parseFloat(cs.columnGap));
   const factor=Math.max(0,Math.min(h/sample.h,w/sample.w));
   map.style.width=frame.style.width=Math.max(1,Math.round(sample.w*factor))+"px";
   map.style.height=frame.style.height=Math.max(1,Math.round(sample.h*factor))+"px";
   $("legend").style.height=Math.max(60,Math.min(h-20,Math.max(135,sample.h*factor*.88)))+"px";
   $("legend").style.transform="translateY("+(-$("ruler").offsetHeight/2)+"px)";
-  transform();displayTicks();
+  transform();if(!mixed())displayTicks();
 }
 function magnify(target){
   panX=(panX-frame.clientWidth/2)*(target/zoom)+frame.clientWidth/2;
@@ -728,6 +1004,7 @@ function clearReading(){
 }
 function readPixel(i){
   lastPixel=i;
+  if(mixed()){readMix(i);return}
   const v=sample.data[i],x=i%sample.w,y=Math.floor(i/sample.w);
   $("readout").textContent=columnName(x)+(y+1)+"　"+(Number.isFinite(v)?elementText()+"  "+v.toLocaleString("en-US",{maximumSignificantDigits:15}):"缺失值");
   if(v>limits.hi||v<limits.lo)$("readout").textContent+=v>limits.hi?" ↑ 超上限":" ↓ 低于下限";
@@ -781,6 +1058,165 @@ async function png600(canvas,desc){
     offset+=size;
   }
   return new Blob(parts,{type:"image/png"});
+}
+// RGB 加色合成。色调表示各通道的相对贡献，保留独立的像素亮度。
+function channelValues(l){
+  const cfg=l.mix;
+  if(cfg.lut)return cfg.lut;
+  const {data}=l.s,{lo,hi}=cfg.limits,k=cfg.scale;
+  const start=Math.asinh(lo/k),span=Math.asinh(hi/k)-start;
+  const values=new Uint8ClampedArray(data.length);
+  if(span>0){
+    for(let i=0;i<data.length;i++)values[i]=255*clamp((Math.asinh(data[i]/k)-start)/span,0,1);
+  }
+  cfg.lut=values;return values;
+}
+function paintMix(){
+  const out=pixels.data;
+  out.fill(0);
+  for(const l of layers){
+    if(!l.mix.limits)l.mix.limits=rangeFor(l,l.mix);
+    const values=channelValues(l),data=l.s.data;
+    for(let i=0,k=0;i<data.length;i++,k+=4){
+      out[k+l.color]=values[i];
+      if(!Number.isFinite(data[i]))out[k+3]=1;
+    }
+  }
+  mixCount=sample.data.length;
+  for(let p=0;p<out.length;p+=4){
+    if(out[p+3]){out.set(missing,p);mixCount--}
+    out[p+3]=255;
+  }
+  ctx.putImageData(pixels,0,0);
+  drawKey();
+  if(lastPixel!==-1)readMix(lastPixel);
+}
+function readMix(i){
+  const panel=$("readout"),address=document.createElement("b");
+  address.textContent=columnName(i%sample.w)+(Math.floor(i/sample.w)+1);
+  panel.replaceChildren(address);
+  for(const l of layers){
+    const cell=document.createElement("span"),v=l.s.data[i],r=l.mix.limits;
+    const value=Number.isFinite(v)?v.toLocaleString("en-US",{maximumSignificantDigits:15}):"缺失";
+    cell.append(dot(l.color),l.name+"  "+value+(v>r.hi?" ↑":v<r.lo?" ↓":""));
+    panel.append(cell);
+  }
+}
+// 三角形各点按重心坐标确定三原色占比，将最强者置满以展示色相。
+// 二元图例为同一三角形上对应的边，等强时为两种原色的加色。
+function mixKey(canvas,w){
+  const tri=layers.length===3;
+  const order=tri?[1,2,0]:layers.map(l=>l.color);
+  const names=order.map(c=>layers.find(l=>l.color===c).name);
+  const h=Math.round(w*(tri?1.12:.37)),pad=Math.round(w*.035),y0=Math.round(w*.165);
+  const dx=w-2*pad,dy=Math.round(dx*(tri?Math.sqrt(3)/2:.145));
+  canvas.width=w;canvas.height=h;
+  const g=canvas.getContext("2d"),bitmap=g.createImageData(dx,dy),buf=bitmap.data;
+  for(let y=0;y<dy;y++){
+    const bottom=tri?y/(dy-1):0;
+    for(let x=0;x<dx;x++){
+      const right=x/(dx-1)-bottom/2,left=1-bottom-right;
+      if(left<0||right<0)continue;
+      const p=(y*dx+x)*4,den=Math.max(left,right,bottom);
+      buf[p+order[0]]=255*left/den;buf[p+order[1]]=255*right/den;
+      if(tri)buf[p+order[2]]=255*bottom/den;
+      buf[p+3]=255;
+    }
+  }
+  g.putImageData(bitmap,pad,y0);
+  g.strokeStyle="#344855";g.lineWidth=Math.max(1,w*.0025);
+  g.beginPath();g.moveTo(pad,y0);g.lineTo(w-pad,y0);
+  if(tri)g.lineTo(w/2,y0+dy);else{g.lineTo(w-pad,y0+dy);g.lineTo(pad,y0+dy)}
+  g.closePath();g.stroke();
+  g.font="600 "+Math.round(w*.073)+'px Arial, "PingFang SC", sans-serif';
+  g.textBaseline="middle";g.fillStyle="#142a37";
+  g.textAlign="left";g.fillText(names[0],pad,w*.075,w*.45);
+  g.textAlign="right";g.fillText(names[1],w-pad,w*.075,w*.45);
+  if(tri){g.textAlign="center";g.fillText(names[2],w/2,h-w*.064,w*.9)}
+}
+function compact(v){
+  if(v!==0&&(Math.abs(v)<.01||Math.abs(v)>=1e7))return v.toExponential(3);
+  return Number(v.toPrecision(5)).toLocaleString("en-US",{maximumSignificantDigits:5});
+}
+function endpoints(l){
+  const {lo,hi}=l.mix.limits;
+  return lo===hi?"常量 "+compact(lo)+" · 不着色":compact(lo)+" – "+compact(hi);
+}
+let previousKey="";
+function drawKey(){
+  const key=$("rgbKey"),names=JSON.stringify(layers.map(l=>[l.name,l.color]));
+  if(names!==previousKey){mixKey(key,800);previousKey=names}
+  key.setAttribute("aria-label",layers.map(l=>l.name+" 为"+colors[l.color]+"色").join("，"));
+  const rows=$("legendRows");rows.replaceChildren();
+  for(const l of layers){
+    const row=document.createElement("div"),name=document.createElement("div"),span=document.createElement("span");
+    name.className="keyName";span.className="trim";span.textContent=l.name;span.title=l.name;
+    name.append(dot(l.color),span);
+    const values=document.createElement("div");values.className="keyLevels";values.textContent=endpoints(l);
+    const r=l.mix.limits;values.title="色标范围 "+r.lo+" 至 "+r.hi+"，asinh "+l.mix.scale;
+    row.append(name,values);rows.append(row);
+  }
+  const n=sample.data.length-mixCount;
+  $("missingNote").replaceChildren();
+  if(n){
+    const mark=document.createElement("i");mark.className="missing";
+    $("missingNote").append(mark,format(n)+" 格有缺测");
+  }
+}
+function mixFilename(){
+  const name=layers.map(l=>rgbCodes[l.color]+"-"+l.name).join("_");
+  return ((isDemo()?"模拟_":"")+"RGB_"+name.replace(/[\\/:*?"<>|\x00-\x1f]/g,"_").slice(0,74)+".png");
+}
+function mixMetadata(){
+  return JSON.stringify({mode:"additive RGB",title:titleText(),columns:sample.w,rows:sample.h,
+    origin:"A1",valid:mixCount,missing:"any missing channel shown in gray",constant_channel:"off",
+    mapping:"clamp((asinh(v/k)-asinh(lo/k))/(asinh(hi/k)-asinh(lo/k)),0,1)",
+    pitch_source:$("rulerMode").value,pitch_x_um:pitchUm(),scale_bar_um:scaleBar(1)?.length_um??null,
+    channels:layers.map(l=>({source:l.wb?.file||"simulated",sheet:l.wb?.sheets[l.index].name||"",
+      element:l.name,color:rgbCodes[l.color],asinh:l.mix.scale,min:l.s.lo,max:l.s.hi,valid:l.s.count,
+      color_limits:l.mix.limits}))});
+}
+function makeMixFigure(){
+  const {w,h}=sample,mult=Math.max(1,Math.round(2240/Math.max(w,h)));
+  const iw=w*mult,ih=h*mult,pw=Math.max(2240,iw),ph=Math.max(1550,ih);
+  const paper=document.createElement("canvas"),ruler=scaleBar(iw);
+  const x=90,y=216,bx=x+pw+95,base=y+ph+83,bw=775;
+  paper.width=bx+bw+90;paper.height=base+(ruler?180:95);
+  const g=paper.getContext("2d"),ink="#142a37",slate="#42596a";
+  g.fillStyle="white";g.fillRect(0,0,paper.width,paper.height);
+  function text(msg,left,mid,size,maxWidth,bold=false,color=ink,align="left"){
+    g.textAlign=align;g.textBaseline="middle";g.fillStyle=color;
+    g.font=(bold?"600 ":"400 ")+size+'px Arial, "PingFang SC", "Microsoft YaHei", sans-serif';
+    g.fillText(msg,left,mid,maxWidth);
+  }
+  text(titleText(),x,104,80,pw-65,true);
+  text("LA-ICP-MS   /   RGB",bx+bw,105,57,bw,true,slate,"right");
+  g.fillStyle="#cad8de";g.fillRect(x,174,paper.width-2*x,3);
+  g.imageSmoothingEnabled=false;
+  g.drawImage(map,x+Math.floor((pw-iw)/2),y+Math.floor((ph-ih)/2),iw,ih);
+  const key=document.createElement("canvas");mixKey(key,bw);
+  const gap=Math.max(30,Math.min(105,(ph-key.height-205*layers.length)/3));
+  let top=y+Math.max(0,Math.floor((ph-key.height-gap-205*layers.length)/2));
+  g.drawImage(key,bx,top);top+=key.height+gap;
+  for(const l of layers){
+    const r=l.mix.limits;
+    g.fillStyle="#d9e2e7";g.fillRect(bx,top,bw,3);
+    g.fillStyle=swatches[l.color];g.fillRect(bx,top+37,43,43);
+    text(rgbCodes[l.color]+"   "+l.name,bx+68,top+61,52,bw-70,true);
+    text(endpoints(l),bx,top+119,43,bw,false,slate);
+    text("asinh  "+compact(l.mix.scale)+"    ·    "+(r.restricted?"P"+r.pLow+" – P"+r.pHigh:"全范围"),bx,top+172,41,bw,false,slate);
+    top+=205;
+  }
+  text([isDemo()?"模拟数据":"",w+" × "+h+" 像素","各通道独立定标"].filter(Boolean).join("    /    "),x,base,49,pw-200,false,slate);
+  if(mixCount<w*h){
+    g.fillStyle="rgb("+missing.join(",")+")";g.fillRect(bx,base-22,44,44);
+    text("任一通道缺测",bx+69,base,47,bw-75,false,slate);
+  }
+  if(ruler){
+    g.fillStyle=ink;g.fillRect(x,base+81,ruler.pixels,16);
+    text(ruler.label+"    ·    横向步距 "+pitchUm()+" µm",x+ruler.pixels+35,base+90,48,pw-ruler.pixels-50);
+  }
+  return paper;
 }
 function makeFigure(){
   const {w,h,count}=sample,{lo,hi}=limits;
@@ -839,16 +1275,16 @@ function makeFigure(){
 }
 $("save").onclick=async()=>{
   if(sheetIndex<0||busy)return;
-  if($("spot").value!==""&&!($("spot").valueAsNumber>0)){toast("光斑直径请填正数或留空。");$("spot").focus();return}
+  if(!mixed()&&$("spot").value!==""&&!($("spot").valueAsNumber>0)){toast("光斑直径请填正数或留空。");$("spot").focus();return}
   if($("rulerMode").value==="manual"&&!pitchUm()){toast("请填写横向步距，或关闭比例尺。");$("pitch").focus();return}
   busyMode(true);
   try{
     const stem=book?book.file.replace(/\.xlsx$/i,""):"示例";
     const suffix=limits.restricted?"_P"+limits.pLow+"-P"+limits.pHigh:"";
-    const filename=(stem+"_"+(elementText()||"signal")+"_asinh_"+scale+suffix+".png").replace(/[\\/:*?"<>|]/g,"_");
-    const desc=JSON.stringify({source:book?book.file:"simulated",sheet:book?book.sheets[sheetIndex].name:"",element:elementText(),title:titleText(),spot_um:Number($("spot").value)||null,asinh:scale,min:sample.lo,max:sample.hi,rows:sample.h,columns:sample.w,valid:sample.count,origin:"A1",
+    const filename=mixed()?mixFilename():(stem+"_"+(elementText()||"signal")+"_asinh_"+scale+suffix+".png").replace(/[\\/:*?"<>|]/g,"_");
+    const desc=mixed()?mixMetadata():JSON.stringify({source:book?book.file:"simulated",sheet:book?book.sheets[sheetIndex].name:"",element:elementText(),title:titleText(),spot_um:Number($("spot").value)||null,asinh:scale,min:sample.lo,max:sample.hi,rows:sample.h,columns:sample.w,valid:sample.count,origin:"A1",
       color_limits:limits,pitch_source:$("rulerMode").value,pitch_x_um:pitchUm(),scale_bar_um:scaleBar(1)?.length_um??null});
-    const output=await png600(makeFigure(),desc);
+    const output=await png600(mixed()?makeMixFigure():makeFigure(),desc);
     const url=URL.createObjectURL(output);
     const a=document.createElement("a");a.href=url;a.download=filename;
     document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
@@ -858,8 +1294,10 @@ $("save").onclick=async()=>{
 };
 $("title").dataset.auto=$("title").value;
 paintBar($("bar"),palette.length);
-setData(demo());
-new ResizeObserver(layout).observe($("view"));
+startDemo();
+const resizeView=new ResizeObserver(layout);
+resizeView.observe($("view"));
+resizeView.observe($("rgbLegend"));
 </script>
 </body>
 </html>
